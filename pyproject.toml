@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silent-errors-tess"
+version = "0.1.0"
+description = "Open-source protocol harness for measuring silent errors in transit-analysis pipelines on public TESS light curves."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Carlos J. Perez" },
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "astropy",
+    "lightkurve",
+]
+
+[project.scripts]
+silent-errors-tess = "silent_errors_tess.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["silent_errors_tess*"]
+
+[tool.setuptools.package-data]
+silent_errors_tess = ["protocol_defaults.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
