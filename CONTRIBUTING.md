@@ -2,6 +2,46 @@
 
 This repository maintains a frozen seed and two independent live tracks so both approaches can be compared fairly under the same shared harness.
 
+## Quick Start (Fork, Branch, Test, Push, PR)
+
+1. Click **Fork** at the top right of `brik64/silent-errors-ai-science` on GitHub.
+2. Clone your fork and create a branch:
+
+```bash
+git clone https://github.com/YOUR-USER/silent-errors-ai-science
+cd silent-errors-ai-science
+git checkout -b my-change
+```
+
+3. Edit only inside `tracks/python` or `tracks/pcd` (or documentation files for documentation PRs). Never edit `seed/`, `harness/`, or `tests/`.
+4. Run the offline test harness:
+
+```bash
+python3 harness/run_tests.py tracks/python
+```
+
+5. Commit, push, and open a pull request to `brik64/silent-errors-ai-science` `main`:
+
+```bash
+git add tracks/
+git commit -m "your concise summary"
+git push origin my-change
+```
+
+**For AI agents:** run `gh repo fork brik64/silent-errors-ai-science --clone`, then follow the same steps above and see [AGENTS.md](AGENTS.md).
+
+## Good First Contributions
+
+All items below draw directly from the current repository scope:
+
+- **Verify local reproducibility:** Run `python3 harness/run_tests.py seed/python` and `python3 harness/run_tests.py tracks/python` on your machine and report any environment or documentation gaps.
+- **Audit the protocol and comparison rules:** Review tolerance definitions, outcome bins, and control design in [AGENTS.md](AGENTS.md) and [COMPARISON.md](COMPARISON.md).
+- **Review TESS light-curve and BLS behavior:** Inspect detrending, normalization, and `BoxLeastSquares` reference details in [docs/PROTOCOL-CODE.md](docs/PROTOCOL-CODE.md).
+- **Contribute to the Python track:** Open a scoped PR inside `/tracks/python/` that improves clarity, edge-case handling, or requirement adherence without altering the frozen seed.
+- **Contribute to the PCD logic track:** Open a scoped PR inside `/tracks/pcd/` that refines explicit rules, tolerance bounds, or inconclusive-state handling.
+- **Share a silent-error case:** Open an issue describing a silent scientific error you have observed in AI-written analysis code.
+- **Review open pull requests:** Check submitted diffs, commands, SHA-256 hashes, and required PR declarations.
+
 ## Allowed Folders by PR Type
 
 | PR Type | Allowed Folders | Read-Only (Must Not Edit) |
