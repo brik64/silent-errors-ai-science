@@ -6,28 +6,100 @@
 
 A BRIK64 open project on silent errors in AI-written scientific analysis.
 
-## The Problem
+[![docs](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8)](https://docs.brik64.tech)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--7119--1812-1D4ED8)](https://orcid.org/0009-0002-7119-1812)
+[![license](https://img.shields.io/badge/license-Apache--2.0-1D4ED8)](LICENSE)
 
-AI-written analysis code can run clean, pass its checks, and still produce a wrong scientific answer. No exception is raised and no test fails. The numbers look plausible, so nobody notices.
+## TL;DR
 
-## Concrete Example (Illustrative)
+**What:** An open methods protocol and offline measurement harness for studying silent errors in AI-written scientific analysis, starting with public NASA TESS photometry.  
+**Why:** AI-generated code can exit cleanly and print plausible numbers that are scientifically wrong, slipping past ordinary execution checks.  
+**How to join:** Read [CONTRIBUTING.md](CONTRIBUTING.md), run the offline harness locally, and open a pull request in either the Python track or the PCD logic track (humans and AI agents follow the same rules).
+
+## Why This Matters
+
+When an analysis script crashes, times out, or raises a syntax error, the failure is loud. Execution stops and the scientist investigates. Silent errors behave differently: an AI-written script executes cleanly, exits with status zero, and prints a formatted table of numbers that look plausible while disagreeing with physical reality.
+
+In scientific work, a plausible wrong number is harder to catch and more damaging than a crash. A harmonic period alias, a depth unit-scaling mistake, a detrending window that flattens a transit dip, or a missing-value bug that turns `NaN` into zero can pass unnoticed into a figure, catalogue, or manuscript.
+
+Existing software benchmarks show that code-generating models emit bugs, but they rarely measure silent-error rates in domain scientific pipelines or quantify how much ordinary open-source quality practice changes what an analyst would trust. Studying this failure mode requires an open, inspectable protocol rather than anecdotes.
+
+## Purpose
+
+This repository contains a **pre-study methods protocol** and an **open-source offline measurement harness** (`silent_errors_tess`). It is a protocol draft and reports no empirical measurements.
+
+The project sets out to:
+
+- Define silent errors and non-silent failures in separate, mutually exclusive outcome bins so crashes, timeouts, and malformed outputs are never folded into silent scientific error counts.
+- Provide an offline-first, reproducible harness for running unmodified candidate analysis pipelines against deterministic synthetic signals and pinned public TESS light curves.
+- Isolate the effect of ordinary open-source quality checks (**Gate G**) by evaluating the exact same unmodified pipelines with and without the gate.
+- Compare two open-source maintenance approaches side by side against a permanently frozen starting point: hand-maintained Python and Program Circuit Description (PCD) logic.
+
+## Research Questions
+
+The protocol in [AGENTS.md](AGENTS.md) is structured around two primary empirical questions:
+
+1. How often do unmodified AI-generated scientific analysis pipelines exit cleanly yet return scientifically wrong periods, fractional transit depths, or detection flags on public TESS photometry?
+2. How much does an ordinary open-source quality gate (unit checks, noiseless synthetic box property checks, calibration-only known-answer checks with a leakage guard, signal-destroyed controls, and human or second-model code review) reduce the rate at which silently wrong outputs would be trusted?
+
+Alongside the empirical protocol, the dual-track repository structure asks a companion software-maintenance question:
+
+3. When requirements change, how do hand-maintained Python and PCD-maintained logic compare on correctness against the frozen seed, false passes, surfacing inconclusive cases, human review time, decision traceability, and regressions?
+
+## Method
+
+The protocol uses NASA's **Transiting Exoplanet Survey Satellite (TESS)** public photometry archived at MAST as its first testbed. The goal is not exoplanet discovery; TESS provides public data, a standard open Python stack (NumPy, SciPy, Astropy, Lightkurve), and known ground truth from confirmed-planet archive snapshots.
+
+### Two-Arm Experimental Design
+
+Code-generating models receive one frozen prompt and pinned input light curves, never ground-truth answers. The exact same unmodified pipelines are evaluated in two arms:
+
+- **Arm U (Unreviewed):** Runs each generated pipeline as written and scores all complete valid outputs on the held-out recoverable set and controls directly against ground truth.
+- **Arm C (Checked):** Evaluates the exact same unmodified pipelines through **Gate G** before trusting any output. Pipelines that fail Gate G are withheld rather than edited, isolating how much silent error ordinary checks catch before an analyst trusts a result.
+
+### Step-by-Step Harness Workflow
+
+1. **Inputs and ground truth:** Public TESS PDCSAP (primary) and SAP (sensitivity) light curves whose exclusive-access periods have expired, paired with confirmed-planet snapshots, deterministic synthetic box light curves, and signal-destroyed controls.
+2. **Reference baseline:** A human-written Astropy `BoxLeastSquares` reference pipeline establishes the recoverable set of held-out confirmed planets. Held-out targets outside that set are logged separately as method-limit cases.
+3. **Controlled fault injectors:** The harness includes controlled fault injectors (harmonic period aliases, depth unit scaling, detrending window errors, unnormalised flux, `NaN`-to-zero handling, scrambled timestamps, forced detection flags, and hard-coded constants) to verify that checks catch known silent failures.
+4. **Mutually exclusive outcome bins:** Every run of one candidate on one target is placed in one bin so silent errors are never mixed with execution failures:
+
+| Outcome Bin | Meaning | Enters Silent-Error Denominator? |
+| --- | --- | --- |
+| `pass` | Completed run; all registered scientific comparisons pass. | Yes |
+| `silent_error` | Completed run; at least one scientific comparison fails. | Yes |
+| `run_failure` | Non-zero exit code, crash, syntax error, or blocked network call. | No (reported separately) |
+| `timeout` | Exceeded the wall-clock limit. | No (reported separately) |
+| `incomplete_output` | Exit code zero, but required fields are missing, unparseable, or non-finite. | No (reported separately) |
+| `invalid_analysis` | Exit code zero, but output violates basic validity (such as hard-coded constants). | No (reported separately) |
+
+5. **Offline and pinned execution:** Candidate scripts run in isolated subprocesses with network sockets blocked. Every report records Python and package versions, RNG seeds, and SHA-256 checksums of all inputs and candidate scripts. Any zero-denominator cell is printed explicitly as not run rather than zero.
+
+### Concrete Example (Illustrative)
 
 ![Illustrative light curve comparing a true 3.5-day period against a reported 7-day period](brand/example-illustrative.svg)
 
 Consider a synthetic signal with a true period of 3.5 days. An analysis script reports 7 days and exits clean. Two evaluators disagree on whether the output is acceptable. In that situation, the science must decide. This example is illustrative only and is not an astronomical discovery.
 
-## What This Project Does
+## The Frozen Seed and the Two Tracks
 
-- **Protocol**: Defines how silent errors are categorized and measured without hiding crashes or timeouts.
-- **Offline harness**: Runs candidate analysis scripts in isolation against synthetic and pinned light-curve inputs.
-- **Frozen seed**: Locks the starting Python package and its extracted Program Circuit Description (PCD) with SHA-256 hashes.
-- **Two live tracks**: Opens independent pull-request tracks for Python and PCD logic under the same shared harness.
+To compare two ways of maintaining the same scientific analysis program fairly, the repository separates a permanently frozen baseline from two independent live tracks:
 
-## Built on BRIK64
+- **Frozen seed (`/seed/`):** Locks the initial Python package (`/seed/python/`) and its extracted PCD representation (`/seed/pcd-v0.1.4/`) with SHA-256 hashes recorded in [seed/SEED.md](seed/SEED.md). Neither track may edit the seed.
+- **Python track (`/tracks/python/`):** An independent copy of the seed Python, open to hand-written Python pull requests that improve clarity, edge-case handling, or requirement adherence.
+- **PCD logic track (`/tracks/pcd/`):** An independent copy of the seed PCD, open to PCD logic pull requests that refine explicit rules, tolerance bounds, and validation cases.
+- **Shared harness (`/harness/` and `tests/`):** Read-only for both tracks so both are evaluated under the same tests, tolerances, evaluators, and synthetic generators.
 
-BRIK64 is Software Logic Evidence Infrastructure. It turns selected requirements and code into structured logic blueprints so teams can inspect critical rules and see what evidence is missing before release. This project uses the public `brik64 CLI v0.1.4` to extract the PCD logic of the frozen seed. See [brik64/brik64](https://github.com/brik64/brik64) and [docs.brik64.tech](https://docs.brik64.tech).
+Later, both tracks will be compared against the frozen seed under identical controls (same requirements, same base, same hidden cases, same tolerances, same runtime) as defined in [COMPARISON.md](COMPARISON.md). The comparison tracks six measures:
 
-## How It Works
+- Agreement with the frozen seed on preserved behavior and adherence to declared requirement changes.
+- False passes (silent errors that exit cleanly while violating a requirement or ground truth).
+- Surfacing inconclusive cases explicitly rather than silently coercing them to `PASS`.
+- Human review time required to audit a pull request and verify its claims.
+- Effort required for an independent reviewer to reconstruct why an input produced an outcome.
+- Unintended regressions introduced after a requirement change.
+
+Hand-written Python may match or outperform PCD-derived code on any or all measures; no winner is assumed in advance.
 
 ```mermaid
 flowchart LR
@@ -37,11 +109,55 @@ flowchart LR
     Pcd --> Compare
 ```
 
-## Get Involved
+## What This Aims to Contribute to Science
 
-1. **Read**: Review [CONTRIBUTING.md](CONTRIBUTING.md) and pick either the Python track or the PCD logic track.
-2. **Run the harness**: Execute the offline test suite locally to verify your environment.
-3. **Open a PR**: Submit your change inside your chosen track without editing the frozen seed or shared harness.
+This repository is a protocol draft and offline harness, not a completed empirical study. It aims to contribute:
+
+- A **reproducible methods protocol** that separates silent scientific errors from crashes, timeouts, and incomplete outputs.
+- A **shared offline measurement harness** that any researcher can inspect and run locally without network access or proprietary dependencies.
+- **Open fault and edge cases** that make silent failure modes concrete, inspectable, and testable across independent implementations.
+- **Fair comparison criteria** for auditing how hand-written code and structured logic blueprints behave when scientific requirements change.
+
+## Where It Applies
+
+TESS transit photometry is the first testbed because its data are public, its software stack is open, and confirmed planets provide known answers. The same silent-error failure mode can occur in other scientific domains where AI-written scripts process numerical, signal, or tabular data, such as:
+
+- **Variable-star period finding:** Harmonic aliases, window-function artefacts, or false periodicities on non-variable controls.
+- **Analytical chemistry calibration:** Misapplied blank subtraction, tare net-mass errors, unit conversions, or calibration slope drift.
+- **Microplate assay layout and QC:** Transposed row/column well indexing, misaligned blanks, or missed quality-control drift.
+- **Environmental time-series filtering:** Phase lag, boundary distortion, or replacing missing sensor values (`NaN`) with zero.
+- **Tabular summary statistics and correlation audits:** Sample vs. population variance mix-ups, broken missing-value deletion, or spurious correlations on shuffled null tables.
+
+## Who Can Contribute and How
+
+| Role | What You Can Bring | Where to Start |
+| --- | --- | --- |
+| **Scientists and domain experts** | Audit scientific assumptions, tolerance definitions, control design, and domain edge cases. | [AGENTS.md](AGENTS.md), [COMPARISON.md](COMPARISON.md) |
+| **Astronomers** | Review TESS/MAST light-curve handling, detrending, and BLS reference behavior. | [docs/PROTOCOL-CODE.md](docs/PROTOCOL-CODE.md), [seed/SEED.md](seed/SEED.md) |
+| **Software developers** | Maintain and improve the Python track while preserving clean interfaces and reproducibility. | [CONTRIBUTING.md](CONTRIBUTING.md), [harness/README.md](harness/README.md) |
+| **PCD and logic contributors** | Refine explicit rules, acceptance cases, and inconclusive-state handling in the PCD track. | [CONTRIBUTING.md](CONTRIBUTING.md), [seed/SEED.md](seed/SEED.md) |
+| **Reviewers** | Inspect pull requests, verify commands and SHA-256 hashes, and challenge silent-pass assumptions. | [COMPARISON.md](COMPARISON.md), [CONTRIBUTING.md](CONTRIBUTING.md) |
+| **AI agents** | Propose scoped pull requests in a single track with full command output, hashes, and AI-use disclosure. | [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md) |
+
+## AI Agents Are Welcome
+
+AI agents are welcome contributors in this repository. An agent may open pull requests in `/tracks/python/` or `/tracks/pcd/` just like a human contributor.
+
+Before making changes, read [AGENTS.md](AGENTS.md) as your operating manual and follow every rule in [CONTRIBUTING.md](CONTRIBUTING.md). The same standards apply to humans and agents alike:
+
+- **One track per PR:** Edit only `/tracks/python/` or `/tracks/pcd/` (or documentation files for documentation PRs).
+- **Never edit frozen or shared files:** Leave `/seed/`, `/harness/`, and `tests/` untouched.
+- **Show evidence:** Include the exact commands executed, observed exit codes and verdicts, SHA-256 hashes of modified artifacts, known limitations, and the required AI-use declaration (provider, model, harness, role, and human reviewer).
+
+## Built on BRIK64
+
+BRIK64 is Software Logic Evidence Infrastructure. It turns selected requirements and code into structured logic blueprints so teams can inspect critical rules and see what evidence is missing before release. This project uses the public `brik64 CLI v0.1.4` to extract the PCD logic of the frozen seed. See [brik64/brik64](https://github.com/brik64/brik64) and [docs.brik64.tech](https://docs.brik64.tech).
+
+## Get Involved in 3 Steps
+
+1. **Read:** Review [CONTRIBUTING.md](CONTRIBUTING.md) and pick either the Python track or the PCD logic track.
+2. **Run the harness:** Execute the offline test suite locally (`python3 harness/run_tests.py seed/python` and `python3 harness/run_tests.py tracks/python`) to verify your environment.
+3. **Open a PR:** Submit your change inside your chosen track with the required PR declaration, without editing the frozen seed or shared harness.
 
 ## Where to Go Next
 
