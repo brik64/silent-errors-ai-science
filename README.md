@@ -636,3 +636,13 @@ Correspondence: [contact email — private, added at submission]
 <p align="center">
   <img src="assets/brik64-logo-horizontal-white.svg" alt="BRIK64" width="180">
 </p>
+
+## Contribute with an AI agent
+
+Silent Errors studies analyses that finish cleanly and still return the wrong scientific answer. The TESS-shaped harness is the test bench. This repository is a draft protocol. It does not report a measured error rate.
+
+The source of a contribution is a PCD: a versioned blueprint of what the program must do. A challenge pull request may add or change PCD modules, a manifest that lists them, declarative cases, short notes, and reproduction metadata. It may not add Python, binaries, fixtures that hide another implementation, or edits to the evaluator, the harness, or the expected results. The Python already in `silent_errors_tess/` stays as an independent reference, pinned by commit. A change to that reference is a separate maintainer review, not a challenge submission. A proposal to change the evaluation method goes in an issue, not in the same pull request.
+
+What the installed tools can represent is what we score. A step they cannot express stays pending. Out of scope and inconclusive are not passes.
+
+The contribution call is not open. It opens only after someone who did not assemble this guide can repeat it from a clean machine with the public tools named in [CONTRIBUTING.md](CONTRIBUTING.md). Read that file and [challenges/001-period-alias.md](challenges/001-period-alias.md).
