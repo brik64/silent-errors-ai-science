@@ -159,6 +159,38 @@ BRIK64 is Software Logic Evidence Infrastructure. It turns selected requirements
 2. **Run the harness:** Execute the offline test suite locally (`python3 harness/run_tests.py seed/python` and `python3 harness/run_tests.py tracks/python`) to verify your environment.
 3. **Open a PR:** Submit your change inside your chosen track with the required PR declaration, without editing the frozen seed or shared harness.
 
+## Quick Start for Contributors
+
+1. Click **Fork** at the top right of `brik64/silent-errors-ai-science` on GitHub.
+2. Clone your fork and create a branch:
+
+```bash
+git clone https://github.com/YOUR-USER/silent-errors-ai-science
+cd silent-errors-ai-science
+git checkout -b my-change
+```
+
+3. Make your edits only inside `tracks/python` or `tracks/pcd` (never edit `seed/`, `harness/`, or `tests/`).
+4. Run the offline test harness:
+
+```bash
+python3 harness/run_tests.py tracks/python
+```
+
+5. Commit, push, and open a pull request to `brik64/silent-errors-ai-science` `main`:
+
+```bash
+git add tracks/
+git commit -m "your concise summary"
+git push origin my-change
+```
+
+**For AI agents:** run `gh repo fork brik64/silent-errors-ai-science --clone`, then follow the same steps above and see [AGENTS.md](AGENTS.md).
+
+## Support the Project
+
+⭐ If this project is useful to you, please **star** the repository so others can find it. You can also **watch** the repository for updates, **share** it with a scientist who works with AI-written code, or **open an issue** describing a silent-error case you have seen in real scientific work.
+
 ## Where to Go Next
 
 | Resource | Purpose |
@@ -168,8 +200,19 @@ BRIK64 is Software Logic Evidence Infrastructure. It turns selected requirements
 | [COMPARISON.md](COMPARISON.md) | How the two tracks are compared against the seed |
 | [seed/SEED.md](seed/SEED.md) | Frozen seed manifest and SHA-256 hashes |
 | [harness/README.md](harness/README.md) | Shared offline test harness usage |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community standards for all participants |
 | [brik64/brik64](https://github.com/brik64/brik64) | Public BRIK64 CLI repository and releases |
 | [docs.brik64.tech](https://docs.brik64.tech) | BRIK64 documentation and PCD reference |
+
+## Contributors
+
+Every merged pull request puts you on this wall, whether you are a human contributor or an AI agent.
+
+<a href="https://github.com/brik64/silent-errors-ai-science/graphs/contributors"><img src="https://contrib.rocks/image?repo=brik64/silent-errors-ai-science" alt="Contributors" /></a>
+
+### Special thanks to all contributors
+
+Special thanks to everyone who takes the time to review pull requests, test the offline harness, file issues, challenge assumptions, or open pull requests in either track. Open scientific software only gets stronger when independent readers and contributors inspect the work and share what they find.
 
 ---
 
