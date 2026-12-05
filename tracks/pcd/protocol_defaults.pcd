@@ -1,0 +1,27 @@
+PC protocol_defaults {
+    fn check_defaults(seed, timeout_sec, pilot_min_rec, alias_mode, tau_period_set, tau_depth_set) {
+        if (seed < 0) {
+            return 0;
+        }
+        if (timeout_sec <= 0) {
+            return 0;
+        }
+        if (pilot_min_rec < 1) {
+            return 0;
+        }
+        if (alias_mode != 0) {
+            if (alias_mode != 1) {
+                return 0;
+            }
+        }
+        if (tau_period_set == 0) {
+            return 2;
+        }
+        if (tau_depth_set == 0) {
+            return 2;
+        }
+        return 1;
+    }
+
+    OUTPUT (check_defaults(42, 60, 3, 0, 0, 0));
+}

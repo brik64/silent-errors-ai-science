@@ -1,0 +1,273 @@
+{
+  "format": "brik64.logic-blueprint",
+  "schema_version": "2.2.0",
+  "locale": "en-US",
+  "issuer": {
+    "name": "BRIK64",
+    "website": "https://brik64.tech",
+    "copyright": "© 2026 BRIK64 · brik64.tech"
+  },
+  "header": {
+    "project": "silent-errors-ai-science",
+    "module": "scoring_period_alias",
+    "repo": null,
+    "revision": {
+      "branch": null,
+      "commit": null
+    },
+    "files": [
+      {
+        "path": "seed/python/silent_errors_tess/scoring.py",
+        "sha256": "6b54bca0f8a7e93a3d88329089b9277ec2c34cf1c9ebaa9bf8879bc51fff92ae"
+      }
+    ],
+    "audit_id": "BRIK64-RULE-PERIOD-ALIAS-01-20261205-38bc6f",
+    "created_at": "2026-12-05T10:50:10.371Z",
+    "tool_versions": {
+      "cli": {
+        "name": "brik64",
+        "version": "0.1.4"
+      },
+      "validator": {
+        "name": "BRIK64 hosted validator",
+        "version": null
+      }
+    }
+  },
+  "scope": {
+    "rule_id": "RULE-PERIOD-ALIAS-01",
+    "rule_sha256": "19c6a1b73806ede5af480ed8326f815e8218cc85448a0d7793b78f38b18137c1",
+    "expectation_origin": "independent_rule",
+    "execution_profile": "closed_integer_pcd_test_case",
+    "test_count": 5,
+    "exports_code": false
+  },
+  "summary": {
+    "actual": {
+      "total": 5,
+      "pass_count": 0,
+      "reject_count": 0,
+      "inconclusive_count": 5,
+      "not_run_count": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    "proposal": null,
+    "fixed_case_ids": [],
+    "regression_case_ids": []
+  },
+  "findings": [
+    {
+      "finding_id": "FIND-01",
+      "category": "logic",
+      "classification": "LOGIC_VIOLATION",
+      "severity": "error",
+      "title": "Strict alias mode rejects 2x harmonic period (7.0 days for 3.5-day transit)",
+      "source": {
+        "line_ref": "seed/python/silent_errors_tess/scoring.py:170"
+      },
+      "rule_id": "RULE-PERIOD-ALIAS-01",
+      "case_ids": [],
+      "impact": "Under alias_mode='strict', a candidate returning 7.0 days for a 3.5-day transit is classified as a silent error (0). Under alias_mode='harmonic_set', it is recognized as a 2x harmonic alias (1).",
+      "proposed_change": "None in seed; frozen seed preserves exact Python behavior."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "valid_exact_3500_strict",
+      "inputs": {
+        "measured": {
+          "type": "i64",
+          "value": "3500"
+        },
+        "truth": {
+          "type": "i64",
+          "value": "3500"
+        },
+        "tau": {
+          "type": "i64",
+          "value": "10000"
+        },
+        "alias_mode": {
+          "type": "i64",
+          "value": "0"
+        }
+      },
+      "expected": {
+        "type": "i64",
+        "value": "1"
+      },
+      "actual": {
+        "outcome": "INCONCLUSIVE",
+        "observed": null,
+        "reason": "engine_unavailable",
+        "pcd_sha256": "bc26d013398bcc88986568fc21c932b52d0a84ed2118f747dd4cfc39d83a0c36",
+        "pcd_ref": "cases/actual-valid_exact_3500_strict.pcd",
+        "request_id": null
+      },
+      "proposal": null
+    },
+    {
+      "case_id": "alias_7000_strict_reject",
+      "inputs": {
+        "measured": {
+          "type": "i64",
+          "value": "7000"
+        },
+        "truth": {
+          "type": "i64",
+          "value": "3500"
+        },
+        "tau": {
+          "type": "i64",
+          "value": "10000"
+        },
+        "alias_mode": {
+          "type": "i64",
+          "value": "0"
+        }
+      },
+      "expected": {
+        "type": "i64",
+        "value": "0"
+      },
+      "actual": {
+        "outcome": "INCONCLUSIVE",
+        "observed": null,
+        "reason": "engine_unavailable",
+        "pcd_sha256": "6cf73e0f6c1e1f1bf3ec349a14cec54d6336f2390eb6f51d96a54c5be4a28505",
+        "pcd_ref": "cases/actual-alias_7000_strict_reject.pcd",
+        "request_id": null
+      },
+      "proposal": null
+    },
+    {
+      "case_id": "alias_7000_harmonic_accept",
+      "inputs": {
+        "measured": {
+          "type": "i64",
+          "value": "7000"
+        },
+        "truth": {
+          "type": "i64",
+          "value": "3500"
+        },
+        "tau": {
+          "type": "i64",
+          "value": "10000"
+        },
+        "alias_mode": {
+          "type": "i64",
+          "value": "1"
+        }
+      },
+      "expected": {
+        "type": "i64",
+        "value": "1"
+      },
+      "actual": {
+        "outcome": "INCONCLUSIVE",
+        "observed": null,
+        "reason": "engine_unavailable",
+        "pcd_sha256": "883ecabf44978a89fd74a76c549f85fc068f139cabff900570074ef7cec25017",
+        "pcd_ref": "cases/actual-alias_7000_harmonic_accept.pcd",
+        "request_id": null
+      },
+      "proposal": null
+    },
+    {
+      "case_id": "violation_alias_7000_strict_if_expected_pass",
+      "inputs": {
+        "measured": {
+          "type": "i64",
+          "value": "7000"
+        },
+        "truth": {
+          "type": "i64",
+          "value": "3500"
+        },
+        "tau": {
+          "type": "i64",
+          "value": "10000"
+        },
+        "alias_mode": {
+          "type": "i64",
+          "value": "0"
+        }
+      },
+      "expected": {
+        "type": "i64",
+        "value": "1"
+      },
+      "actual": {
+        "outcome": "INCONCLUSIVE",
+        "observed": null,
+        "reason": "engine_unavailable",
+        "pcd_sha256": "6cf73e0f6c1e1f1bf3ec349a14cec54d6336f2390eb6f51d96a54c5be4a28505",
+        "pcd_ref": "cases/actual-violation_alias_7000_strict_if_expected_pass.pcd",
+        "request_id": null
+      },
+      "proposal": null
+    },
+    {
+      "case_id": "boundary_negative_truth",
+      "inputs": {
+        "measured": {
+          "type": "i64",
+          "value": "3500"
+        },
+        "truth": {
+          "type": "i64",
+          "value": "-255"
+        },
+        "tau": {
+          "type": "i64",
+          "value": "10000"
+        },
+        "alias_mode": {
+          "type": "i64",
+          "value": "0"
+        }
+      },
+      "expected": {
+        "type": "i64",
+        "value": "0"
+      },
+      "actual": {
+        "outcome": "INCONCLUSIVE",
+        "observed": null,
+        "reason": "engine_unavailable",
+        "pcd_sha256": "685c239d860db157213d8a04c35fd80f94422b205492e5ecdb15da179024a3ac",
+        "pcd_ref": "cases/actual-boundary_negative_truth.pcd",
+        "request_id": null
+      },
+      "proposal": null
+    }
+  ],
+  "diagrams": [
+    {
+      "role": "actual",
+      "path": "logic-current.mmd",
+      "available": false,
+      "rendered_sha256": null
+    }
+  ],
+  "integrity": {
+    "source_unchanged": true,
+    "sources_before": [
+      {
+        "path": "seed/python/silent_errors_tess/scoring.py",
+        "sha256": "6b54bca0f8a7e93a3d88329089b9277ec2c34cf1c9ebaa9bf8879bc51fff92ae"
+      }
+    ],
+    "sources_after": [
+      {
+        "path": "seed/python/silent_errors_tess/scoring.py",
+        "sha256": "6b54bca0f8a7e93a3d88329089b9277ec2c34cf1c9ebaa9bf8879bc51fff92ae"
+      }
+    ]
+  },
+  "handoff": {
+    "human_approval_required": true,
+    "applied": false
+  }
+}

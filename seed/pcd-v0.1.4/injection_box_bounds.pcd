@@ -1,0 +1,25 @@
+PC injection_box_bounds {
+    fn check_box_params(period_mday, depth_ppm, q_ppm, span_mday) {
+        if (period_mday <= 0) {
+            return 0;
+        }
+        if (depth_ppm <= 0) {
+            return 0;
+        }
+        if (depth_ppm >= 1000000) {
+            return 0;
+        }
+        if (q_ppm <= 0) {
+            return 0;
+        }
+        if (q_ppm >= 1000000) {
+            return 0;
+        }
+        if (span_mday < period_mday) {
+            return 0;
+        }
+        return 1;
+    }
+
+    OUTPUT (check_box_params(3500, 10000, 30000, 27000));
+}

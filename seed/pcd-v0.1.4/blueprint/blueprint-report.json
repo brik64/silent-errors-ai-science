@@ -1,0 +1,13 @@
+{
+  "schema": "brik64.blueprint.v1",
+  "mode": "inspection_draft",
+  "cli_version": "0.1.4",
+  "generated_at": "2026-12-05T10:49:56.146Z",
+  "files_scanned": 13,
+  "languages": {
+    "py": 12,
+    "json": 1
+  },
+  "decision_candidates": 56,
+  "pcd_files": 0
+}

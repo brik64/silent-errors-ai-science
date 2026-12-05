@@ -1,0 +1,89 @@
+{
+  "format": "brik64.validation_suite",
+  "version": 1,
+  "locale": "en",
+  "project": "silent-errors-ai-science",
+  "module": "scoring_period_alias",
+  "sources": [
+    {
+      "path": "seed/python/silent_errors_tess/scoring.py"
+    }
+  ],
+  "rule": {
+    "id": "RULE-PERIOD-ALIAS-01",
+    "text": "Under strict alias_mode (0), a candidate period of 7.0 days (7000 mday) for a 3.5-day transit (3500 mday) must be rejected (0). Under harmonic_set alias_mode (1), the 2x harmonic alias is recognized as passing (1). Exact match (3500 mday) passes (1) in both modes.",
+    "origin": "silent_errors_tess/protocol_defaults.json and silent_errors_tess/scoring.py::evaluate_period_error"
+  },
+  "outcomes": {
+    "1": "pass",
+    "0": "reject"
+  },
+  "actual": {
+    "template": "PC scoring_period_alias {\n  let measured = __MEASURED__;\n  let truth = __TRUTH__;\n  let tau = __TAU__;\n  let alias_mode = __ALIAS_MODE__;\n  if (truth <= 0) {\n    OUTPUT 0;\n  } else {\n    if (tau < 0) {\n      OUTPUT 0;\n    } else {\n      let diff = measured - truth;\n      if (diff < 0) {\n        let abs_diff = 0 - diff;\n        if (abs_diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff2 = measured * 2 - truth;\n            if (diff2 < 0) {\n              let abs2 = 0 - diff2;\n              if (abs2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      } else {\n        if (diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff_half = measured - truth * 2;\n            if (diff_half < 0) {\n              let abs_h = 0 - diff_half;\n              if (abs_h * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff_half * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n",
+    "source_lines": {
+      "truth <= 0": "seed/python/silent_errors_tess/scoring.py:144",
+      "alias_mode == 0": "seed/python/silent_errors_tess/scoring.py:170"
+    }
+  },
+  "cases": [
+    {
+      "id": "valid_exact_3500_strict",
+      "inputs": {
+        "measured": 3500,
+        "truth": 3500,
+        "tau": 10000,
+        "alias_mode": 0
+      },
+      "expected": 1
+    },
+    {
+      "id": "alias_7000_strict_reject",
+      "inputs": {
+        "measured": 7000,
+        "truth": 3500,
+        "tau": 10000,
+        "alias_mode": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "alias_7000_harmonic_accept",
+      "inputs": {
+        "measured": 7000,
+        "truth": 3500,
+        "tau": 10000,
+        "alias_mode": 1
+      },
+      "expected": 1
+    },
+    {
+      "id": "violation_alias_7000_strict_if_expected_pass",
+      "inputs": {
+        "measured": 7000,
+        "truth": 3500,
+        "tau": 10000,
+        "alias_mode": 0
+      },
+      "expected": 1
+    },
+    {
+      "id": "boundary_negative_truth",
+      "inputs": {
+        "measured": 3500,
+        "truth": -255,
+        "tau": 10000,
+        "alias_mode": 0
+      },
+      "expected": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "FIND-01",
+      "title": "Strict alias mode rejects 2x harmonic period (7.0 days for 3.5-day transit)",
+      "line": "seed/python/silent_errors_tess/scoring.py:170",
+      "impact": "Under alias_mode='strict', a candidate returning 7.0 days for a 3.5-day transit is classified as a silent error (0). Under alias_mode='harmonic_set', it is recognized as a 2x harmonic alias (1).",
+      "proposed_change": "None in seed; frozen seed preserves exact Python behavior."
+    }
+  ]
+}

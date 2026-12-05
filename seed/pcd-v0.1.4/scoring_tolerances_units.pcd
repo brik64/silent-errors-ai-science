@@ -1,0 +1,18 @@
+PC scoring_tolerances_units {
+    fn check_depth_units(detection_flag, depth_ppm, tau_depth_set) {
+        if (detection_flag == 1) {
+            if (depth_ppm <= 0) {
+                return 0;
+            }
+            if (depth_ppm >= 1000000) {
+                return 0;
+            }
+        }
+        if (tau_depth_set == 0) {
+            return 2;
+        }
+        return 1;
+    }
+
+    OUTPUT (check_depth_units(1, 10000, 1));
+}

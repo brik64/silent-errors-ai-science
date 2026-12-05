@@ -1,0 +1,31 @@
+PC scoring_outcomes {
+    fn classify_run(override_bin, has_output, all_finite, is_control, detection_flag, period_pass, depth_pass) {
+        if (override_bin > 0) {
+            return override_bin;
+        }
+        if (has_output == 0) {
+            return 4;
+        }
+        if (all_finite == 0) {
+            return 4;
+        }
+        if (is_control == 1) {
+            if (detection_flag == 1) {
+                return 2;
+            }
+            return 1;
+        }
+        if (detection_flag == 0) {
+            return 2;
+        }
+        if (period_pass == 0) {
+            return 2;
+        }
+        if (depth_pass == 0) {
+            return 2;
+        }
+        return 1;
+    }
+
+    OUTPUT (classify_run(0, 1, 1, 0, 1, 1, 1));
+}

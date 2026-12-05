@@ -1,0 +1,30 @@
+{
+  "format": "brik64.validation-handoff",
+  "version": 1,
+  "audit_id": "BRIK64-RULE-PERIOD-ALIAS-01-20261205-38bc6f",
+  "locale": "en-US",
+  "human_approval_required": true,
+  "applied": false,
+  "sources": [
+    {
+      "path": "seed/python/silent_errors_tess/scoring.py",
+      "sha256": "6b54bca0f8a7e93a3d88329089b9277ec2c34cf1c9ebaa9bf8879bc51fff92ae"
+    }
+  ],
+  "rule_id": "RULE-PERIOD-ALIAS-01",
+  "rule_sha256": "19c6a1b73806ede5af480ed8326f815e8218cc85448a0d7793b78f38b18137c1",
+  "counterexample_case_ids": [],
+  "proposed_changes": [],
+  "results": {
+    "actual": {
+      "total": 5,
+      "pass_count": 0,
+      "reject_count": 0,
+      "inconclusive_count": 5,
+      "not_run_count": 0,
+      "verdict": "INCONCLUSIVE"
+    },
+    "proposal": null
+  },
+  "next_step": "A separate, user-authorized editing step may apply the proposal, then re-extract from the changed code and re-run this matrix."
+}

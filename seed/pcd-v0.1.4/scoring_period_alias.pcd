@@ -1,0 +1,37 @@
+PC scoring_period_alias {
+    fn evaluate_period(measured_mday, truth_mday, tau_ppm, alias_mode) {
+        if (truth_mday <= 0) {
+            return 0;
+        }
+        if (tau_ppm < 0) {
+            return 0;
+        }
+        let diff_raw = measured_mday - truth_mday;
+        if (diff_raw < 0) {
+            diff_raw = 0 - diff_raw;
+        }
+        if (diff_raw * 1000000 <= tau_ppm * truth_mday) {
+            return 1;
+        }
+        if (alias_mode == 0) {
+            return 0;
+        }
+        let diff_half = measured_mday - truth_mday * 2;
+        if (diff_half < 0) {
+            diff_half = 0 - diff_half;
+        }
+        if (diff_half * 1000000 <= tau_ppm * truth_mday * 2) {
+            return 1;
+        }
+        let diff_double = measured_mday * 2 - truth_mday;
+        if (diff_double < 0) {
+            diff_double = 0 - diff_double;
+        }
+        if (diff_double * 1000000 <= tau_ppm * truth_mday) {
+            return 1;
+        }
+        return 0;
+    }
+
+    OUTPUT (evaluate_period(7000, 3500, 10000, 0));
+}
