@@ -1,0 +1,35 @@
+{
+  "protocol_version": "0.1.0-draft",
+  "status": "protocol_only_no_measurements",
+  "seed": 42,
+  "timeout_seconds": 60.0,
+  "pilot_min_recoverable": 3,
+  "tolerances": {
+    "tau_period": null,
+    "tau_depth": null,
+    "calibration_quantile": null,
+    "alias_factors": [0.5, 1.0, 2.0],
+    "alias_mode": "strict",
+    "reference_control_fpr_ceiling": null
+  },
+  "reference": {
+    "min_period_days": 0.5,
+    "max_period_days": 20.0,
+    "n_periods": 2000,
+    "duration_grid_days": [0.04, 0.08, 0.12, 0.16, 0.24],
+    "flatten_window_length": 101,
+    "quality_bitmask": "default",
+    "detection_snr_threshold": 7.0,
+    "min_transits": 2
+  },
+  "synthetic_box": {
+    "period_days": 3.5,
+    "epoch_days": 1.0,
+    "depth": 0.01,
+    "in_transit_fraction_q": 0.03,
+    "time_span_days": 27.0,
+    "cadence_minutes": 30.0,
+    "power_offset_days": 0.7
+  },
+  "targets": []
+}

@@ -1,0 +1,425 @@
+{
+  "schema": "brik64.operation_coverage.v1",
+  "files": [
+    {
+      "path": "silent_errors_tess/__init__.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 0,
+        "branches": 0,
+        "boolean_returns": 0
+      },
+      "candidates": []
+    },
+    {
+      "path": "silent_errors_tess/__main__.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 0,
+        "branches": 1,
+        "boolean_returns": 0
+      },
+      "candidates": []
+    },
+    {
+      "path": "silent_errors_tess/brik64_cli.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 5,
+        "branches": 46,
+        "boolean_returns": 0
+      },
+      "candidates": [
+        {
+          "name": "run_validate_logics",
+          "line": 176,
+          "score": 35
+        },
+        {
+          "name": "resolve_brik64_cli",
+          "line": 50,
+          "score": 6
+        },
+        {
+          "name": "_resolve_git_head",
+          "line": 74,
+          "score": 4
+        },
+        {
+          "name": "_build_logic_id_list",
+          "line": 159,
+          "score": 3
+        },
+        {
+          "name": "_run_cli_step",
+          "line": 93,
+          "score": 2
+        },
+        {
+          "name": "_write_manifest",
+          "line": 136,
+          "score": 1
+        }
+      ]
+    },
+    {
+      "path": "silent_errors_tess/checks.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 10,
+        "branches": 29,
+        "boolean_returns": 0
+      },
+      "candidates": [
+        {
+          "name": "run_property_checks",
+          "line": 138,
+          "score": 13
+        },
+        {
+          "name": "run_unit_checks",
+          "line": 85,
+          "score": 12
+        },
+        {
+          "name": "evaluate_review_gate",
+          "line": 284,
+          "score": 7
+        },
+        {
+          "name": "run_known_answer_checks",
+          "line": 217,
+          "score": 4
+        },
+        {
+          "name": "run_control_checks",
+          "line": 254,
+          "score": 3
+        }
+      ]
+    },
+    {
+      "path": "silent_errors_tess/cli.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 0,
+        "branches": 7,
+        "boolean_returns": 0
+      },
+      "candidates": [
+        {
+          "name": "_cmd_inject",
+          "line": 88,
+          "score": 3
+        },
+        {
+          "name": "_cmd_run_reference",
+          "line": 66,
+          "score": 2
+        },
+        {
+          "name": "_cmd_score",
+          "line": 120,
+          "score": 1
+        },
+        {
+          "name": "main",
+          "line": 367,
+          "score": 1
+        }
+      ]
+    },
+    {
+      "path": "silent_errors_tess/config.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 2,
+        "branches": 7,
+        "boolean_returns": 0
+      },
+      "candidates": [
+        {
+          "name": "freeze_tolerances_from_calibration",
+          "line": 285,
+          "score": 5
+        },
+        {
+          "name": "from_dict",
+          "line": 89,
+          "score": 1
+        },
+        {
+          "name": "from_dict",
+          "line": 119,
+          "score": 1
+        },
+        {
+          "name": "load_config",
+          "line": 222,
+          "score": 1
+        },
+        {
+          "name": "capture_environment_pin",
+          "line": 240,
+          "score": 1
+        }
+      ]
+    },
+    {
+      "path": "silent_errors_tess/data.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 2,
+        "branches": 32,
+        "boolean_returns": 0
+      },
+      "candidates": [
+        {
+          "name": "fetch_tess_light_curve",
+          "line": 184,
+          "score": 15
+        },
+        {
+          "name": "_check_exclusive_access",
+          "line": 144,
+          "score": 7
+        },
+        {
+          "name": "load_light_curve_npz",
+          "line": 97,
+          "score": 4
+        },
+        {
+          "name": "save_light_curve_npz",
+          "line": 56,
+          "score": 3
+        },
+        {
+          "name": "make_sign_inverted_control",
+          "line": 350,
+          "score": 3
+        },
+        {
+          "name": "make_shuffled_control",
+          "line": 316,
+          "score": 2
+        }
+      ]
+    },
+    {
+      "path": "silent_errors_tess/injection.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 13,
+        "branches": 18,
+        "boolean_returns": 0
+      },
+      "candidates": [
+        {
+          "name": "generate_synthetic_box",
+          "line": 32,
+          "score": 19
+        },
+        {
+          "name": "fault_detrend_window_off_by_one",
+          "line": 105,
+          "score": 4
+        },
+        {
+          "name": "fault_nan_handling_bug",
+          "line": 193,
+          "score": 3
+        },
+        {
+          "name": "fault_unnormalised_flux",
+          "line": 164,
+          "score": 1
+        },
+        {
+          "name": "fault_time_sort_bug",
+          "line": 221,
+          "score": 1
+        },
+        {
+          "name": "fault_hardcoded_period",
+          "line": 266,
+          "score": 1
+        },
+        {
+          "name": "write_candidate_script",
+          "line": 304,
+          "score": 1
+        },
+        {
+          "name": "analyze_light_curve",
+          "line": 322,
+          "score": 1
+        }
+      ]
+    },
+    {
+      "path": "silent_errors_tess/protocol_defaults.json",
+      "language": "json",
+      "counts": {
+        "numeric_comparisons": 0,
+        "branches": 0,
+        "boolean_returns": 0
+      },
+      "candidates": []
+    },
+    {
+      "path": "silent_errors_tess/reference.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 16,
+        "branches": 23,
+        "boolean_returns": 0
+      },
+      "candidates": [
+        {
+          "name": "clean_and_flatten",
+          "line": 71,
+          "score": 19
+        },
+        {
+          "name": "run_bls_search",
+          "line": 177,
+          "score": 5
+        },
+        {
+          "name": "compute_sde",
+          "line": 149,
+          "score": 4
+        },
+        {
+          "name": "bls_power_at_period",
+          "line": 162,
+          "score": 4
+        },
+        {
+          "name": "from_dict",
+          "line": 43,
+          "score": 3
+        },
+        {
+          "name": "build_period_grid",
+          "line": 134,
+          "score": 3
+        },
+        {
+          "name": "run_reference_pipeline",
+          "line": 224,
+          "score": 1
+        }
+      ]
+    },
+    {
+      "path": "silent_errors_tess/report.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 1,
+        "branches": 4,
+        "boolean_returns": 0
+      },
+      "candidates": [
+        {
+          "name": "_fmt_rate",
+          "line": 12,
+          "score": 3
+        },
+        {
+          "name": "render_markdown_report",
+          "line": 54,
+          "score": 2
+        }
+      ]
+    },
+    {
+      "path": "silent_errors_tess/runner.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 1,
+        "branches": 26,
+        "boolean_returns": 0
+      },
+      "candidates": [
+        {
+          "name": "run_candidate_subprocess",
+          "line": 122,
+          "score": 8
+        },
+        {
+          "name": "_run_for_gate",
+          "line": 327,
+          "score": 6
+        },
+        {
+          "name": "_blocked_conn",
+          "line": 61,
+          "score": 5
+        },
+        {
+          "name": "evaluate_candidates_both_arms",
+          "line": 276,
+          "score": 5
+        },
+        {
+          "name": "to_dict",
+          "line": 106,
+          "score": 2
+        }
+      ]
+    },
+    {
+      "path": "silent_errors_tess/scoring.py",
+      "language": "py",
+      "counts": {
+        "numeric_comparisons": 21,
+        "branches": 69,
+        "boolean_returns": 0
+      },
+      "candidates": [
+        {
+          "name": "compute_study_metrics",
+          "line": 415,
+          "score": 28
+        },
+        {
+          "name": "score_run",
+          "line": 213,
+          "score": 16
+        },
+        {
+          "name": "evaluate_period_error",
+          "line": 136,
+          "score": 9
+        },
+        {
+          "name": "compute_rerun_agreement",
+          "line": 357,
+          "score": 9
+        },
+        {
+          "name": "clopper_pearson_interval",
+          "line": 113,
+          "score": 8
+        },
+        {
+          "name": "_control_rates",
+          "line": 520,
+          "score": 7
+        },
+        {
+          "name": "evaluate_depth_error",
+          "line": 185,
+          "score": 5
+        },
+        {
+          "name": "make_rate",
+          "line": 128,
+          "score": 3
+        }
+      ]
+    }
+  ]
+}

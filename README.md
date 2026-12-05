@@ -2,11 +2,10 @@
   <img src="brand/banner.png" alt="A reproducibility protocol and offline measurement harness for quantifying silent errors in AI-written scientific analysis pipelines, first applied to public TESS photometry.">
 </p>
 
-# Silent Errors in AI-Written Scientific Analysis Pipelines
+# AI Wrote the Science. It Passed. It Was Wrong.
 
-A reproducibility protocol and offline measurement harness for quantifying silent errors in AI-written scientific analysis pipelines, first applied to public TESS photometry.
+A BRIK64 open project on silent errors in AI-written scientific analysis.
 
-![status](https://img.shields.io/badge/status-beta-1D4ED8)
 [![docs](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8)](https://docs.brik64.tech)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--7119--1812-1D4ED8)](https://orcid.org/0009-0002-7119-1812)
 [![license](https://img.shields.io/badge/license-Apache--2.0-1D4ED8)](LICENSE)
@@ -14,6 +13,21 @@ A reproducibility protocol and offline measurement harness for quantifying silen
 [Carlos J. Perez](https://ub.academia.edu/CarlosPerez) / N Research Lab / ORCID 0009-0002-7119-1812  
 **Correspondence:** [contact email — private, added at submission]  
 **Status:** Public draft (`0.1.0-draft`, `protocol_only_no_measurements`). This repository reports no measurements.
+
+---
+
+## How this project works
+
+This repository runs an open comparison between two ways of maintaining the same scientific analysis program:
+
+1. **Frozen seed (`/seed/`)**: The initial Python package (`/seed/python/`) and its extracted Program Circuit Description (`/seed/pcd-v0.1.4/`) are frozen permanently with SHA-256 hashes in `/seed/SEED.md`. Neither track may edit the seed.
+2. **Two live tracks (`/tracks/`)**:
+   - `/tracks/python/`: An independent copy of the seed Python, open to hand-written Python pull requests.
+   - `/tracks/pcd/`: An independent copy of the seed PCD, open to PCD logic pull requests.
+   The two tracks evolve independently.
+3. **Shared harness (`/harness/` and `tests/`)**: The tests, protocol definitions, evaluator, and synthetic generator are read-only for both tracks so both are measured under the same rules.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for track rules and [COMPARISON.md](COMPARISON.md) for how both tracks are compared.
 
 ---
 
