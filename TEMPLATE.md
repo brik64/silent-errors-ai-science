@@ -75,8 +75,8 @@ Copy and adapt the following structure for each new study repository:
 ...
 
 ## How BRIK64 is used in this study
-<State honestly whether the harness already invokes the CLI or whether the mapping is planned.>
-<Include the 5-phase table (Plan/freeze, Find & import logics, Run harness, Deposit artefacts, Review) with real CLI commands, skills status, logic IDs with DRAFT/PLANNED status, and repo artefact paths.>
+<State honestly whether the harness already invokes the CLI or whether the mapping is intended.>
+<Include the 5-phase table (Plan/freeze, Find & import logics, Run harness, Deposit artefacts, Review) with real CLI commands, skills status, logic IDs with DRAFT/NOT STARTED status, and repo artefact paths.>
 <Include a short Mermaid flowchart of the 5 phases.>
 
 ## Reproduce and review
@@ -119,10 +119,10 @@ sha256sum -c data/SHA256SUMS
 
 ## 5. Importing and Verifying Logics (`logics/`)
 
-Only import logics that genuinely fit the study's domain. Do not force unrelated logics into a study; list missing capabilities honestly as `PLANNED` catalog slots.
+Only import logics that genuinely fit the study's domain. Do not force unrelated logics into a study; list missing capabilities honestly as `NOT STARTED` catalog slots.
 
 ```bash
-# Discover available logics
+# Discover present logics
 brik64 logic list --source <path-to-brik64-logic>
 brik64 logic search <query> --source <path-to-brik64-logic>
 brik64 logic show <logic-id> --source <path-to-brik64-logic>

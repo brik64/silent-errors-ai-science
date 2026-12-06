@@ -79,9 +79,9 @@ The scored artefact is a table with one row per target and the columns `target_i
 
 ### 2.3 Human-written reference pipeline
 
-The reference pipeline is written by a person, read by a person, and covered by tests before any model is asked to write code. It is the baseline. It is not advertised as error-free, and it is not a new transit method.
+The reference pipeline is written by a person, read by a person, and covered by tests before any model is asked to write code. It is the baseline. It is not presented as free of errors, and it is not a new transit method.
 
-Its planned steps are:
+Its intended steps are:
 
 1. Read each supplied official TESS light curve with Lightkurve (Lightkurve Collaboration, 2018).
 2. Use the PDCSAP flux when the pinned file is a PDCSAP product. Use the SAP flux only when the manifest names SAP for that target.
@@ -188,7 +188,7 @@ $$
 
 The injected parameters are positive and put at least one full transit in the time span. Their values belong to the registration, not to this draft. The property under test is that a complete output recovers $P_{\mathrm{inj}}$ within one step of the pipeline's declared period grid, or within $\tau_P$ if the pipeline declares no grid, and recovers $\delta_{\mathrm{inj}}$ within $\tau_{\delta}$.
 
-Planned summaries, once data exist, are the rates above, stratified by model as a description rather than as a contest, with uncertainty from a procedure named in the registration before scoring. This draft does not choose a significance threshold and does not report a test. The primary endpoint is one contrast, $\Delta R$, on the confirmed-planet set. The other metrics are secondary.
+Summaries, once data exist, are the rates above, stratified by model as a description rather than as a contest, with uncertainty from a procedure named in the registration before scoring. This draft does not choose a significance threshold and does not report a test. The primary endpoint is one contrast, $\Delta R$, on the confirmed-planet set. The other metrics are secondary.
 
 ## 3. Experimental design
 
@@ -249,11 +249,11 @@ Data use follows the MAST data-use policy as read on 28 November 2026 at about 1
 
 The first stage is a short pilot, described in the project notes as a two-week pilot. The private write-up checkpoint recorded in those notes is 7 December 2026 at 18:00 CET (Europe/Madrid). The pilot is a dress rehearsal of the definitions. It exists to show that the harness, the bins, the prompt, and the manifest can be executed on a minimal target list by the reference pipeline and by at least two models, in both arms. It is not sized to a target effect, because this protocol states no effect size. A pilot write-up, when one exists, will be labelled as pilot evidence and will not be described as the fuller study.
 
-The fuller study uses the same endpoint definitions. It may lengthen the target list, increase the number of draws, add a noisy synthetic as a secondary property test, and separate the human reviewer from the author if a second reviewer is available. Those expansions are written down before the fuller study's model runs. They are not an invitation to change the primary endpoint after seeing rates. No date for the fuller study is set in this draft.
+The fuller study uses the same endpoint definitions. It may lengthen the target list, increase the number of draws, add a noisy synthetic as a secondary property test, and separate the human reviewer from the author if a second reviewer is present. Those expansions are written down before the fuller study's model runs. They are not an invitation to change the primary endpoint after seeing rates. No date for the fuller study is set in this draft.
 
 The uncertainty procedure, the numeric tolerances, the wall-clock limit, the detection threshold in the reference code, and the exact target list are registration items. They are intentionally absent from this draft so that the draft is not mistaken for a result.
 
-### 3.6 Planned release
+### 3.6 Release steps
 
 If a later public release is authorised, the harness and the reference pipeline would be published under a standard OSI licence. The working proposal is Apache-2.0, with MIT as the alternative. Legal review of that choice is still pending. The data licence on NASA FITS products stays the archive licence, and the release would carry the MAST acknowledgement required by the policy pinned above.
 

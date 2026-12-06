@@ -14,7 +14,14 @@ git checkout -b my-change
 ```
 
 3. Edit only inside `tracks/python` or `tracks/pcd` (or documentation files for documentation PRs). Never edit `seed/`, `harness/`, or `tests/`.
-4. Run the offline test harness:
+4. Install the root package and test runner:
+
+```bash
+pip install -e .
+pip install pytest
+```
+
+`python -m pytest -q` tests the root package. Contributors to a track must run the applicable harness command; for Python:
 
 ```bash
 python3 harness/run_tests.py tracks/python

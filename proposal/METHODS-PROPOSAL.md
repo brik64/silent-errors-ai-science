@@ -1,14 +1,14 @@
-# Propuesta — errores silenciosos en pipelines de análisis escritos por agentes
+# Proposal — silent errors in agent-written analysis pipelines
 
-Pregunta: ¿cuántos errores silenciosos introducen los agentes de IA cuando escriben pipelines de análisis científico, y cuánto reducen esa tasa las prácticas abiertas habituales?
-Un error silencioso es un resultado numérico o de catálogo que parece válido, pero es incorrecto frente a una verdad conocida. Un fallo de ejecución o de sintaxis no cuenta como tal.
-Banco de pruebas: fotometría de tránsitos de TESS con datos de MAST y un pipeline de referencia en Python, Astropy, Lightkurve y BoxLeastSquares. Los exoplanetas son solo el caso de prueba. No hay promesa de descubrimiento.
-Dos brazos, sobre el mismo código generado: sin revisión (se ejecuta si corre) y comprobado (tests unitarios, tests de propiedades, comprobaciones de respuesta conocida con planetas confirmados, y revisión humana o de un segundo modelo).
-Métricas: tasa de error silencioso antes y después de las comprobaciones, error de periodo, error de profundidad, tasa de falsos positivos en controles, y reproducibilidad con datos, versiones y semillas fijados.
-Piloto de dos semanas para congelar el protocolo y estimar varianza. Este documento no contiene mediciones.
-Corte interno: 7 de diciembre de 2026, 18:00 (Europe/Madrid). Punto de control externo: 8 de diciembre de 2026, sin hora ni huso publicados (UNKNOWN).
-Repositorio recomendado: `silent-errors-ai-science`, en una organización de GitHub neutra o en una cuenta de usuario todavía por elegir. `ai-pipeline-silent-errors` sigue siendo una alternativa fuerte porque nombra la unidad que se puntúa.
-Esto es solo una propuesta: no crea un repositorio, no se publica y no presenta una solicitud.
+Question: how many silent errors do AI agents introduce when they write scientific analysis pipelines, and how much do ordinary open practices reduce that rate?
+A silent error is a numerical or catalogue result that looks valid but is wrong against known truth. An execution or syntax failure does not count as one.
+Testbed: TESS transit photometry using MAST data and a reference pipeline in Python, Astropy, Lightkurve, and BoxLeastSquares. Exoplanets are only the test case. No discovery is promised.
+Two arms use the same generated code: unchecked (run if it executes) and checked (unit tests, property tests, known-answer checks with confirmed planets, and human or second-model review).
+Metrics: silent-error rate before and after checks, period error, depth error, false-positive rate in controls, and reproducibility with pinned data, versions, and seeds.
+A two-week pilot to freeze the protocol and estimate variance. This document contains no measurements.
+Internal cut: 7 December 2026, 18:00 (Europe/Madrid). External checkpoint: 8 December 2026, with no published time or timezone (UNKNOWN).
+Recommended repository: `silent-errors-ai-science`, in a neutral GitHub organization or a user account yet to be chosen. `ai-pipeline-silent-errors` remains a strong alternative because it names the unit being scored.
+This is only a proposal: it does not create a repository, publish anything, or submit an application.
 
 ---
 
@@ -124,7 +124,7 @@ The same generation, unmodified, is submitted to gate G.
 - **Known-answer checks.** Calibration confirmed planets only. The check passes if the period error on each calibration target is within tolerance under the alias rule. The calibration identities and the held-out identities are disjoint. The test process that implements G cannot import the held-out table. That separation is a scripting rule, so the gate is not "the same planets scored twice".
 - **Code review.** A human reviewer, a second model, or both, using a rubric frozen before the first scored generation. The reviewer packet contains the source, the unit-test log, the property-test log, and the calibration known-answer log. It does not contain held-out periods, held-out depths, or the held-out target list. The rubric's primary output is ACCEPT or REJECT. Comments are stored. For the primary estimand, REJECT drops the generation from the trusted set and does not trigger an edit.
 
-Same-model review (the writer model also reviews) is a labelled sensitivity cell, not the primary gate. The primary review is a human, or a second model that is not the writer. Which person or which second model will be available is UNKNOWN.
+Same-model review (the writer model also reviews) is a labelled sensitivity cell, not the primary gate. The primary review is a human, or a second model that is not the writer. Which person or which second model will be present is UNKNOWN.
 
 ### What the primary arms do not include
 
@@ -161,7 +161,7 @@ The human reference pipeline is run on the same controls before any agent score 
 
 Held-out labels are used only by the scoring script, which is a different entry point from gate G. The prompt hash is stored. Few-shot examples, if any are added later, may contain only synthetic series whose parameters are not the evaluation answers. Adding a real evaluation planet to the prompt restarts the confirmatory label for that planet.
 
-A human reviewer, or a model, may still recognise a public target from a TIC identifier or from the light curve itself. The protocol does not pretend otherwise. Target selection follows a written rule (exclusive access expired, PDCSAP available, confirmed planet, reference-recoverable), not fame. Recognition, if the reviewer notices it, is written into the review log and those targets are flagged in the analysis.
+A human reviewer, or a model, may still recognise a public target from a TIC identifier or from the light curve itself. The protocol does not pretend otherwise. Target selection follows a written rule (exclusive access expired, PDCSAP present, confirmed planet, reference-recoverable), not fame. Recognition, if the reviewer notices it, is written into the review log and those targets are flagged in the analysis.
 
 ### Environment pin
 
@@ -295,7 +295,7 @@ Times below are Europe/Madrid. The pilot window is 2026-11-30 through 2026-12-13
 | --- | --- |
 | 2026-11-28 | This proposal drafted. Status: proposal only. No repository, no application. |
 | 2026-11-30 | Hosting and licence shortlist questions (byline, degree and ORCID closed 2026-11-28). Unanswered items stay UNKNOWN in anything shared outward. |
-| 2026-12-01 | Freeze prompt v0, output schema, stack constraint, and target-inclusion rule (expired exclusive access, PDCSAP available, confirmed planet). Lockfile versions recorded or explicitly left UNKNOWN if install is blocked. |
+| 2026-12-01 | Freeze prompt v0, output schema, stack constraint, and target-inclusion rule (expired exclusive access, PDCSAP present, confirmed planet). Lockfile versions recorded or explicitly left UNKNOWN if install is blocked. |
 | 2026-12-02 | Human reference pipeline specified: read pinned PDCSAP, run `BoxLeastSquares`, emit the schema. Unit-test and property-test list written. No agent calls. |
 | 2026-12-03 | Calibration versus held-out split rule and control construction (shuffle seed, sign inversion) written. Scoring entry point separated from gate G. |
 | 2026-12-04 | Metric definitions in this document checked against the scoring spec. Pilot integers (4 + 4 targets, up to 3 models, 3 generations) confirmed or replaced. Tolerance quantile chosen or left UNKNOWN with a dated owner. |
@@ -303,7 +303,7 @@ Times below are Europe/Madrid. The pilot window is 2026-11-30 through 2026-12-13
 | 2026-12-06 | Assemble the pilot write-up: protocol, pin log from the dry run, and an explicit "agent arms not run" statement if that is still true. |
 | 2026-12-07 18:00 CET | **Internal cut.** The pilot write-up is privately ready for a decision. This cut does not authorise submission. |
 | 2026-12-08 | External checkpoint date. Clock time UNKNOWN. Timezone UNKNOWN. No application is made by this work. |
-| 2026-12-08 to 2026-12-13 | Only if model access has been separately granted: collect the planned generations, run arm U and gate G, and record counts. If access is absent, this block stays not run. |
+| 2026-12-08 to 2026-12-13 | Only if model access has been separately granted: collect intended generations, run arm U and gate G, and record counts. If access is absent, this block stays not run. |
 | 2026-12-13 | Pilot stops. Deliverable is a lab notebook of counts or an explicit not-run record, plus the frozen protocol. No leaderboard and no discovery list. |
 
 A months-long full study is not scheduled beyond the sample-size rule in the evaluation section. Its start is UNKNOWN.

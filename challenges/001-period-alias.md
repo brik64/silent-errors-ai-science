@@ -16,7 +16,7 @@ The call is not open until someone outside this setup repeats the path from a cl
 
 ## Masked control
 
-The assignment states a local run of this repository's generator and period evaluator: 1,297 original samples, 24 of which separate 3.5 from 7 days. After those 24 are removed, 1,273 samples remain and the two series match. That count is not re-run on this branch. The label "insufficient evidence" for that masked control is a requirement of this challenge. It is not a function of the current harness and it is not a BRIK64 run.
+The count is unmeasured on this branch; see [docs/CSO-001-COUNT-UNMEASURED.md](../docs/CSO-001-COUNT-UNMEASURED.md). The 3.5-day versus 7-day period describes the alias definition, not a result.
 
 ## Deliver only under your contribution directory
 

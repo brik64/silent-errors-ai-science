@@ -161,6 +161,15 @@ BRIK64 is Software Logic Evidence Infrastructure. It turns selected requirements
 
 ## Quick Start for Contributors
 
+Install the root package and test runner:
+
+```bash
+pip install -e .
+pip install pytest
+```
+
+`python -m pytest -q` tests the root package. `python3 harness/run_tests.py tracks/python` tests the Python track; contributors to a track must run the harness command for their track.
+
 1. Click **Fork** at the top right of `brik64/silent-errors-ai-science` on GitHub.
 2. Clone your fork and create a branch:
 

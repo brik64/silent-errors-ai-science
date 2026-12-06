@@ -44,7 +44,7 @@ The repository is organized into the following components:
 - **`silent_errors_tess/`**: Python package (`0.1.0`) implementing protocol configuration (`config.py`, `protocol_defaults.json`), offline `.npz` caching and gated MAST fetching (`data.py`), the human-written Astropy `BoxLeastSquares` reference pipeline (`reference.py`), scoring and Clopper–Pearson interval computation (`scoring.py`), synthetic box generation and 11 controlled fault injectors (`injection.py`), Gate G checks (`checks.py`), isolated subprocess execution (`runner.py`), deterministic JSON/Markdown report generation (`report.py`), public BRIK64 CLI logic validation (`brik64_cli.py`), and the CLI (`cli.py`, `__main__.py`).
 - **`tests/`**: Deterministic offline `pytest` suite (`test_config.py`, `test_data.py`, `test_reference.py`, `test_scoring.py`, `test_injection.py`, `test_checks.py`, `test_runner_report_cli.py`, `test_brik64_validate.py`).
 - **`docs/`**: Technical module map, candidate pipeline interface, and open-parameter reference (`docs/PROTOCOL-CODE.md`).
-- **`paper/`**: Private working draft of the methods-protocol manuscript (`paper/PAPER-DRAFT.md`, working draft only; not the publication venue).
+- **`paper/`**: Public working draft of the methods-protocol manuscript (`paper/PAPER-DRAFT.md`, working draft only; not the publication venue).
 - **`proposal/`**: Companion methods proposal and two-week pilot plan (`proposal/METHODS-PROPOSAL.md`).
 - **`brand/`**, **`assets/`**, and **`pyproject.toml`**: Repository banner asset, official BRIK64 mark, and Python package/dependency manifest.
 - **`TEMPLATE.md`** and **`STUDIES.md`**: Reusable project template for this open methodology and a catalogue of proposed open-source studies in the series.
@@ -154,9 +154,9 @@ The primary contrast is $\Delta R = R_{\text{silent}}^{\text{unreviewed}} - R_{\
 
 - **Package & defaults:** `pyproject.toml` and `silent_errors_tess/__init__.py` are at version `0.1.0`. `silent_errors_tess/protocol_defaults.json` sets `"protocol_version": "0.1.0-draft"` and `"status": "protocol_only_no_measurements"`.
 - **Offline harness & tests:** The Python package `silent_errors_tess`, its CLI (`python -m silent_errors_tess` / `silent-errors-tess`), and a deterministic offline `pytest` suite exist in this repository. No live MAST scoring of agent pipelines and no empirical results are recorded here.
-- **Paper draft:** `paper/PAPER-DRAFT.md` is a private methods-protocol draft dated **28 November 2026**. It defines the metrics, two-arm design, controls, pinning rules, expected directions (labelled as expectations only), limitations, and verified references. It contains no measured rates.
-- **Methods proposal:** `proposal/METHODS-PROPOSAL.md` is a proposal draft only, dated **2026-11-28**. It outlines a two-week pilot plan and the study methodology. No application is submitted in these files, and no admission or funding is claimed. (A historical milestone line inside that proposal draft says "No repository" as of 2026-11-28; this repository now exists as the private working tree.)
-- **Visibility & licensing:** This repository is **public** for open review. It contains a protocol draft and no measurements. The repository code is licensed under **Apache-2.0** (see [`LICENSE`](LICENSE); Copyright 2026 BRIK64 Inc. (Delaware)).
+- **Paper draft:** `paper/PAPER-DRAFT.md` is a methods-protocol working draft dated **28 November 2026**. It defines the metrics, two-arm design, controls, pinning rules, expected directions (labelled as expectations only), limitations, and verified references. It contains no measured rates.
+- **Methods proposal:** `proposal/METHODS-PROPOSAL.md` is a proposal draft only, dated **2026-11-28**. It outlines a two-week pilot plan and the study methodology. No application is submitted in these files, and no admission or funding is claimed. (A historical milestone line inside that proposal draft says "No repository" as of 2026-11-28; this repository now exists as a public repository.)
+- **Visibility & licensing:** This repository is **public** for open review. It contains a protocol draft and no measurements. A contribution guide exists at [`CONTRIBUTING.md`](CONTRIBUTING.md). The repository code is licensed under **Apache-2.0** (see [`LICENSE`](LICENSE); Copyright 2026 BRIK64 Inc. (Delaware)).
 
 ### Why This Work Is Being Done
 
@@ -456,7 +456,7 @@ From `proposal/METHODS-PROPOSAL.md` (all times **Europe/Madrid**). The pilot win
 
 | Date (Europe/Madrid) | Proposed Milestone |
 | --- | --- |
-| `2026-11-28` | Proposal drafted (historical note in proposal; this private repository and `0.1.0` offline harness now exist; no application submitted). |
+| `2026-11-28` | Proposal drafted (historical note in proposal; this public repository and `0.1.0` offline harness now exist; no application submitted). |
 | `2026-11-30` | Hosting and licence shortlist questions (byline, degree, and ORCID closed 2026-11-28). Unanswered items stay `UNKNOWN` in anything shared outward. |
 | `2026-12-01` | Freeze prompt v0, output schema, stack constraint, and target-inclusion rule (expired exclusive access, PDCSAP present, confirmed planet). Record lockfile versions or leave `UNKNOWN` if install is blocked. |
 | `2026-12-02` | Human reference pipeline specified (read pinned PDCSAP, run `BoxLeastSquares`, emit schema) and unit/property-test list written. No agent calls. |
@@ -503,14 +503,14 @@ Derived from `silent_errors_tess/protocol_defaults.json` and `docs/PROTOCOL-CODE
 
 ### How to Review and Later Contribute
 
-This repository is public and has no contribution guide yet (code is licensed under [Apache-2.0](LICENSE)). Reviewers inspecting this tree can:
+This repository is public and has a contribution guide at [CONTRIBUTING.md](CONTRIBUTING.md) (code is licensed under [Apache-2.0](LICENSE)). Reviewers inspecting this tree can:
 
 1. Read `paper/PAPER-DRAFT.md`, `proposal/METHODS-PROPOSAL.md`, `docs/PROTOCOL-CODE.md`, and this README.
 2. Run the offline test suite (`python -m pytest -q`) and the offline dry-run CLI commands in Section 3.
 3. Inspect `silent_errors_tess/protocol_defaults.json` and comment on the open registration parameters (`targets`, `tau_period`, `tau_depth`, `calibration_quantile`, `reference_control_fpr_ceiling`, `alias_mode`, and `exclusive_access_field`).
 4. Treat all numeric defaults in `protocol_defaults.json` as dry-run placeholders, never as frozen scientific results.
 
-A public contribution workflow will be stated only after a later authorised public release.
+The public contribution workflow is documented in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -518,45 +518,15 @@ A public contribution workflow will be stated only after a later authorised publ
 
 ```text
 silent-errors-ai-science/
-├── README.md                                  # Review document and usage guide (this file)
-├── TEMPLATE.md                                # Reusable methodology template for future studies
-├── STUDIES.md                                 # Catalogue of proposed open-source studies in the series
-├── pyproject.toml                             # Package metadata (0.1.0), dependencies, CLI script, pytest config
-├── assets/
-│   ├── brik64-logo-horizontal-white.svg       # Official BRIK64 horizontal mark (white + blue, alpha)
-│   └── brik64-logo.png                        # Legacy stacked BRIK64 mark (retained, unused by default)
-├── brand/
-│   ├── banner.png                             # Header banner image (1500×500)
-│   └── make_banner.py                         # Reusable 1500×500 study banner renderer
-├── docs/
-│   └── PROTOCOL-CODE.md                       # Module map, candidate interface, and open parameters
-├── paper/
-│   └── PAPER-DRAFT.md                         # Private methods-protocol paper draft (28 Nov 2026; no results)
-├── proposal/
-│   └── METHODS-PROPOSAL.md                    # Methods proposal & two-week pilot plan (2026-11-28; no results)
-├── silent_errors_tess/
-│   ├── __init__.py                            # Package docstring and __version__ = "0.1.0"
-│   ├── __main__.py                            # Entry point for `python -m silent_errors_tess`
-│   ├── protocol_defaults.json                 # Bundled offline protocol defaults & open TBD parameters
-│   ├── config.py                              # Dataclasses, JSON I/O, EnvironmentPin, tolerance freeze
-│   ├── data.py                                # Offline .npz cache, SHA-256, gated MAST fetch, controls
-│   ├── reference.py                           # Human-written Astropy BoxLeastSquares reference pipeline
-│   ├── scoring.py                             # Outcome bins, alias rule, recoverable set R, study metrics
-│   ├── injection.py                           # Synthetic box generator and 11 registered fault injectors
-│   ├── checks.py                              # Checked-arm Gate G checks, leakage guard, review rubric
-│   ├── runner.py                              # Subprocess candidate runner (timeout + blocked sockets) & arms
-│   ├── report.py                              # Deterministic JSON and Markdown report generator
-│   ├── brik64_cli.py                          # Public brik64 CLI integration (`validate-logics`)
-│   └── cli.py                                 # CLI (`fetch`, `run-reference`, `inject`, `score`, `report`, `validate-logics`)
-└── tests/
-    ├── test_config.py
-    ├── test_data.py
-    ├── test_reference.py
-    ├── test_scoring.py
-    ├── test_injection.py
-    ├── test_checks.py
-    ├── test_runner_report_cli.py
-    └── test_brik64_validate.py
+├── seed/                                      # Frozen starting points and hashes
+├── harness/                                   # Shared offline track runner and comparison tools
+├── tracks/
+│   ├── python/                                # Independent Python track
+│   └── pcd/                                   # Independent PCD logic track
+├── contributions/                            # Challenge contribution records and guidance
+├── challenges/                                # Public challenge definitions
+├── CONTRIBUTING.md                            # Public contribution workflow
+├── tests/test_contribution_shape.py            # Contribution structure checks
 ```
 
 ---
@@ -622,7 +592,7 @@ The paper is published on **Academia.edu**, not in this repository:
 - **Author profile:** [Carlos J. Perez on Academia.edu](https://ub.academia.edu/CarlosPerez)
 - **Paper link:** **forthcoming**
 - **Analysis repository:** Results in the paper will link back to this repository for analysis: [https://github.com/brik64/silent-errors-ai-science](https://github.com/brik64/silent-errors-ai-science)
-- **Working draft:** The in-repo file `paper/PAPER-DRAFT.md` is a private working draft only, not the publication venue.
+- **Working draft:** The in-repo file `paper/PAPER-DRAFT.md` is a working draft only, not the publication venue.
 
 ---
 
