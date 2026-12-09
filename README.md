@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="brand/banner-v5.png" alt="BRIK64. Exit Code: 0. Orbit: Wrong. The AI said seven days. The test signal said three and a half. We use NASA TESS data to check exoplanet orbital periods and catch plausible but wrong answers from AI-written code.">
+  <img src="brand/banner-v4.png" alt="BRIK64. Exit Code: 0. Orbit: Wrong. The AI said seven days. The test signal said three and a half.">
 </p>
 
 <p align="center"><em>We use NASA TESS data to check exoplanet orbital periods<br>
