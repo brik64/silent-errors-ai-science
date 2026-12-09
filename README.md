@@ -10,6 +10,10 @@ A BRIK64 open project on silent errors in AI-written scientific analysis.
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--7119--1812-1D4ED8)](https://orcid.org/0009-0002-7119-1812)
 [![license](https://img.shields.io/badge/license-Apache--2.0-1D4ED8)](LICENSE)
 
+In our illustrative case, the signal repeated every three and a half days. The script reported seven. It exited with zero errors, which was very reassuring for the exit code.
+
+Silent Errors is a BRIK64 research project about scientific code that runs without complaint and still gets the answer wrong. We use synthetic signals with known answers and public NASA TESS data to test the same analysis with and without a review checklist. We also compare two ways to maintain the same program from a frozen starting point: editing the Python directly or editing its logic as a PCD. The goal is to find which checks catch plausible wrong answers, how those errors happen, and whether making the logic explicit makes them easier to spot before they end up in a paper.
+
 ## TL;DR
 
 **What:** An open methods protocol and offline measurement harness for studying silent errors in AI-written scientific analysis, starting with public NASA TESS photometry.  
