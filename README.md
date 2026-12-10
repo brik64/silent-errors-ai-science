@@ -57,7 +57,7 @@ Alongside the empirical protocol, the dual-track repository structure asks a com
 
 ## Method
 
-The protocol uses NASA's **Transiting Exoplanet Survey Satellite (TESS)** public photometry archived at MAST as its first testbed. The goal is not exoplanet discovery; TESS provides public data, a standard open Python stack (NumPy, SciPy, Astropy, Lightkurve), and known ground truth from confirmed-planet archive snapshots.
+The protocol uses NASA's **Transiting Exoplanet Survey Satellite (TESS)** public photometry archived at MAST as its first testbed. This protocol measures silent errors, not discoveries. The follow-on search below is a separate experiment. TESS provides public data, a standard open Python stack (NumPy, SciPy, Astropy, Lightkurve), and known ground truth from confirmed-planet archive snapshots.
 
 ### Two-Arm Experimental Design
 
@@ -117,6 +117,31 @@ flowchart LR
     Py --> Compare["Later: the tracks are compared against the seed"]
     Pcd --> Compare
 ```
+
+## Next Experiment: Improve the Logic, Not Just the Code
+
+Clean syntax can hide a bad assumption; making the logic explicit is meant to expose it. Alongside the dual-track maintenance study, our next planned objective asks a direct question: when an AI improves a scientific pipeline, does editing explicit PCD logic beat editing Python directly?
+
+### 1. A Separate Benchmark Baseline
+
+The immutable historical seed in `/seed/` remains untouched. If a clean, independent rerun reproduces a newly AI-refined Python pipeline, we will freeze that pipeline as a separate benchmark baseline, locking its source, FITS provenance and SHA-256 hashes, configuration, environment, independent reference, and outputs. From that baseline, we will extract only the supported logic to PCD, freeze that initial representation separately, and check observational parity across units, tolerances, edge cases, harmonic aliases, and inconclusive behavior. Today, Python handles FITS I/O and astronomical preprocessing while PCD covers only the logic in scope; current code does not run an entire survey in PCD.
+
+### 2. Controlled Head-to-Head Comparison
+
+Using the same frozen baseline, model, input data, applicable tools, and attempt and compute budgets, we will compare two arms:
+
+- **Direct Python:** The AI edits the Python pipeline directly.
+- **Explicit PCD:** The AI edits explicit PCD logic and once Python emission is available for that scope, regenerates the Python implementation.
+
+Both arms run on blind targets against locked references. We will measure period error, recoveries at matched false-positive rates, reproducibility, runtime, and memory. We will report null and negative results too. To attribute a gain to a rule, we will test the change with and without that rule.
+
+### 3. Reprocessing Public TESS Data
+
+This objective reprocesses already analysed public TESS data. Pipelines must recover known signals blind first before looking for overlooked signals. Any credible uncatalogued signal is a candidate, not a confirmed planet, and requires contamination and instrument checks, catalogue crossmatches, and independent observations or validation. Analysis must distinguish orbital periods from stellar rotation, and separate paper references from measurement uncertainty. Nothing here claims a scientific result or an exoplanet discovery.
+
+### 4. Portable Representation, Not Magic
+
+PCD is a portable representation, analogous to changing basis for visibility rather than a literal Fourier transform or general invertibility. Python emission is a goal; Rust or C is a later experimental target, not supported today. We will validate behavior within predeclared tolerances across targets before measuring speed and memory, with no promises of automatic efficiency or universal language support, and no claim that direct AI could never find the same improvement.
 
 ## What This Aims to Contribute to Science
 
