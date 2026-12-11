@@ -7,6 +7,10 @@ and catch plausible but wrong answers from AI-written code.</em></p>
 
 # AI Wrote the Science. It Passed. It Was Wrong.
 
+## Audit with BRIK64 CLI v0.1.5
+
+`Audit my project with brik64.tech` starts the [public validate-first workflow](https://brik64.tech/agents/audit.md) with the [signed CLI](https://github.com/brik64/brik64/releases/tag/v0.1.5). For real observations and separate results for the Python and PCD tracks, start with [the pinned TESS inputs and scope](docs/TESS-LIVE-AUDIT.md). The v0.1.4 seed remains unchanged.
+
 A BRIK64 open project on silent errors in AI-written scientific analysis.
 
 [![docs](https://img.shields.io/badge/docs-docs.brik64.tech-1D4ED8)](https://docs.brik64.tech)

@@ -1,6 +1,6 @@
 Operating instructions for AI agents and contributors. Humans: start at README.md.
 
-For BRIK64 CLI install and usage, see https://github.com/brik64/brik64.
+For `Audit my project with brik64.tech`, start with the live [public agent audit guide](https://brik64.tech/agents/audit.md), the [signed v0.1.5 release](https://github.com/brik64/brik64/releases/tag/v0.1.5) and the [published BRIK64 science skill](https://github.com/brik64/skills/tree/main/skills/brik64-science). Prefer current public instructions over any older locally installed skill. The real TESS inputs, expected custody and separate track scope are documented in [Live TESS audit](docs/TESS-LIVE-AUDIT.md).
 
 <p align="center">
   <img src="brand/banner.png" alt="A reproducibility protocol and offline measurement harness for quantifying silent errors in AI-written scientific analysis pipelines, first applied to public TESS photometry.">
@@ -57,7 +57,7 @@ Development is open, and it uses the public tools developed with BRIK64:
 
 - **BRIK64 CLI (showcase & docs):** [https://github.com/brik64/brik64](https://github.com/brik64/brik64) · [https://docs.brik64.tech/cli](https://docs.brik64.tech/cli)
 - **BRIK64 Logic Library:** [https://github.com/brik64/brik64-logic](https://github.com/brik64/brik64-logic)
-- **BRIK64 Agent Skills:** [https://github.com/brik64/skills](https://github.com/brik64/skills) *(declared dependency; `main` currently contains only `.gitignore` and `README.md`. Draft PR [#2](https://github.com/brik64/skills/pull/2), **not merged**, proposes the general skill `brik64` plus discipline skills `brik64-science`, `brik64-code`, `brik64-finance`, and `brik64-engineering`. This study uses `brik64-science`.)*
+- **BRIK64 Agent Skills:** [Published skills](https://github.com/brik64/skills#readme), including the general `brik64` and discipline-specific `brik64-science`.
 - **BRIK64 Documentation:** [https://docs.brik64.tech](https://docs.brik64.tech)
 
 Python runtime and scientific stack requirements (from `pyproject.toml`):
@@ -311,10 +311,10 @@ The JSON report additionally stores `recoverable_ids`, `method_limit_ids`, `pilo
 
 ### Public tools and current status
 
-- **BRIK64 CLI (`brik64`):** Provides logic discovery, import, SHA-256 verification, a read-only MCP server (`brik64 mcp`), and `brik64 check <file.pcd>` (which forwards a `.pcd` file to a configured check-service origin via `--endpoint <url>` / `BRIK64_CHECK_ORIGIN` or a configured local engine adapter via `--engine <path>` / `BRIK64_ENGINE`; there is no default origin, and the client neither evaluates rules itself nor generates code). Public showcase: [`brik64/brik64`](https://github.com/brik64/brik64). Docs: [CLI reference](https://docs.brik64.tech/cli) and [Logic Library guide](https://docs.brik64.tech/cli-v01/logic-library).
+- **BRIK64 CLI:** The public [v0.1.5 release](https://github.com/brik64/brik64/releases/tag/v0.1.5) validates bounded PCD cases against independent expectations via the hosted validator; `brik64 check` is a structural diagnostic. The client does not generate code or run a local engine. See [CLI reference](https://docs.brik64.tech/cli) for supported options.
 - **Explicit ref pin (never rely on CLI default):** On `brik64-cli` `main` (`a238881`), the default `--ref` printed by `--help` is `bc57c0e`, whereas current `brik64-logic` `main` is `af2a36be` (full SHA `af2a36be02bbc924b18b9ccdb0e4f1f2eaa02703`). `python -m silent_errors_tess validate-logics` always passes an explicit `--ref` (default `af2a36be`) and supports `--source <path-to-brik64-logic>` pointing at a local checkout, recording the exact ref and source commit in `logs/brik64_validate.json` and `logics/MANIFEST.sha256`.
 - **Missing-CLI and unconfigured-check honesty:** If `brik64` is not found on `PATH` (or `--cli` is not executable), `validate-logics` prints a warning to `stderr`, writes `logs/brik64_validate.json` with `cli_found: false` and `validation_performed: false`, and exits with code `2` - it never fabricates a pass. If neither `--endpoint` / `BRIK64_CHECK_ORIGIN` nor `--engine` / `BRIK64_ENGINE` is configured, `validate-logics` does not call `brik64 check` and records `check_status: "not_run"` (`no configured origin or engine adapter`). When `brik64 version --json` reports `engine.fingerprint: null` (e.g. `kind: "none"`, `mode: "stub"`), the log records `"no engine fingerprint"`.
-- **Agent Skills (`brik64/skills`):** `brik64/skills` on `main` currently contains **only** `.gitignore` and `README.md`; **no skill folders are merged on `main` yet**. Draft PR [`brik64/skills#2`](https://github.com/brik64/skills/pull/2) (**not merged**) proposes the general skill `brik64` (install, docs, PCD, CLI validation, logic library, MCP) and the discipline skill `brik64-science` (reproducible-research methodology for this study), plus `brik64-code`, `brik64-finance`, and `brik64-engineering`. Until those skills are merged, the public methodology for this study uses the BRIK64 CLI, the logic library, and `https://docs.brik64.tech`, with `brik64/skills` remaining a declared dependency.
+- **Agent Skills:** The [published BRIK64 skills](https://github.com/brik64/skills#readme) include `brik64` and `brik64-science`. Use the latest public guidance, not the pre-release skill drafts.
 - **Logic Library (`brik64/brik64-logic`, `main` `af2a36be`):**
   - **Default study logic imported by `validate-logics`:** `science/laboratory/window_accept` (`DRAFT`, conceptual acceptance-gate mapping) - Closed-Interval Acceptance Window (`lo <= value <= hi`). Maps cleanly to reusable acceptance/tolerance gates (such as $\tau_P$ or $\tau_\delta$ bounds). Extra logic IDs can be added later with repeatable `--logic-id`.
   - **Loose analogue only:** `science/laboratory/blank_subtract` (`DRAFT`) - Blank-Corrected Reading (`signal - blank`). Only a loose analogue of baseline subtraction; **not** a TESS photometry algorithm.
