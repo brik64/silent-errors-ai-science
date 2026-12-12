@@ -7,6 +7,20 @@ and catch plausible but wrong answers from AI-written code.</em></p>
 
 # AI Wrote the Science. It Passed. It Was Wrong.
 
+## New here? Start with a planet we already know
+
+NASA's Transiting Exoplanet Survey Satellite (TESS) measures how stars brighten and dim. When a planet crosses in front of its star, the light dips. If those dips repeat, their spacing tells us how long the planet takes to orbit. We use public observations of [WASP-18 b](https://exoplanetarchive.ipac.caltech.edu/overview/WASP-18b), a known planet with an orbit of about 22 hours and 36 minutes, as a control. The analysis gets the light measurements, not the answer.
+
+**v0.1.6 goal: reproduce the analysis from raw inputs.** We compare BRIK64's BP1 engine with a frozen Python reference across a grid of 2,000 trial orbital periods per sector. These are possible answers for the same planet, not 2,000 planets. We compare the trial period, score, transit depth, transit duration, and transit time. Component checks are underway. The milestone is an end-to-end run that reads the real TESS files and selects the best period without calling the original Python code. Agreement with Python and agreement with an independent astronomical reference are separate checks.
+
+**v0.2.0 goal: measure what changes when we edit the logic directly.** Starting from the same frozen baseline, one track edits Python; the other edits a Program Circuit Description (PCD), an explicit representation of the logic, then uses BP1 to generate runnable code. We plan to compare both with the same observations, compute and AI budget, including data held back from development:
+
+- **Engineering:** Can either track catch more silent errors, such as reporting twice the true period, or match the result with less time, memory, or AI usage?
+- **Measurement:** Can either track recover known periods or weaker transits more reliably on data it has not seen? Better analysis does not change the telescope's measurements.
+- **Exploration:** If a repeatable, previously unreported signal survives checks for instrumental noise, stellar activity, and eclipsing binaries, it may warrant independent follow-up. It is not a planet discovery.
+
+The benchmark is a comparison others can reproduce, even if neither track wins. Discovery is not a release requirement. To reproduce the current workflow, start with the [pinned TESS inputs](docs/TESS-LIVE-AUDIT.md) and [contributor guide](CONTRIBUTING.md).
+
 ## Audit with BRIK64 CLI v0.1.5
 
 `Audit my project with brik64.tech` starts the [public validate-first workflow](https://brik64.tech/agents/audit.md) with the [signed CLI](https://github.com/brik64/brik64/releases/tag/v0.1.5). For real observations and separate results for the Python and PCD tracks, start with [the pinned TESS inputs and scope](docs/TESS-LIVE-AUDIT.md). The v0.1.4 seed remains unchanged.
@@ -61,7 +75,7 @@ Alongside the empirical protocol, the dual-track repository structure asks a com
 
 ## Method
 
-The protocol uses NASA's **Transiting Exoplanet Survey Satellite (TESS)** public photometry archived at MAST as its first testbed. The goal is not exoplanet discovery; TESS provides public data, a standard open Python stack (NumPy, SciPy, Astropy, Lightkurve), and known ground truth from confirmed-planet archive snapshots.
+The protocol uses NASA's **Transiting Exoplanet Survey Satellite (TESS)** public photometry archived at MAST as its first testbed. The primary benchmark is not an exoplanet search. TESS provides public data, a standard open Python stack (NumPy, SciPy, Astropy, Lightkurve), and known ground truth from confirmed-planet archive snapshots.
 
 ### Two-Arm Experimental Design
 
