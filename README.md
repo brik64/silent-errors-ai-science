@@ -7,6 +7,41 @@ and catch plausible but wrong answers from AI-written code.</em></p>
 
 # AI Wrote the Science. It Passed. It Was Wrong.
 
+## New here? Start with a planet we already know
+
+NASA's Transiting Exoplanet Survey Satellite (TESS) measures how stars brighten and dim. When a planet crosses in front of its star, the light dips. If those dips repeat, their spacing tells us how long the planet takes to orbit. We use public observations of [WASP-18 b](https://exoplanetarchive.ipac.caltech.edu/overview/WASP-18b), a known planet with an orbit of about 22 hours and 36 minutes, as a control. The analysis gets the light measurements, not the answer.
+
+![Artist's impression of WASP-18 b near its star, with the planet’s orbital period, mass, radius, density, and discovery details](docs/figures/wasp-18b-host-and-catalog.jpg)
+
+*Artist’s impression, not a telescope image or a scale model. Physical parameters are from [Cortés-Zuleta et al. (2020)](https://arxiv.org/abs/2001.11112), not from this benchmark. [View the transit illustration](docs/figures/wasp-18b-transit-illustration.jpg).*
+
+- **Discovery:** [Coel Hellier and the SuperWASP team, 2009](https://doi.org/10.1038/nature08245). The planet was found through transits, with radial-velocity follow-up to constrain its mass.
+- **Look it up:** [NASA planet profile](https://science.nasa.gov/exoplanet-catalog/wasp-18-b/) · [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/WASP-18) · [TESS public data at MAST](https://archive.stsci.edu/missions-and-data/tess/). Host star: **HD 10069**. TESS target: **TIC 100100827**.
+- **Data credit:** We thank NASA’s TESS mission and Science Processing Operations Center (SPOC) for the public light curves, and the Mikulski Archive for Space Telescopes (MAST) at STScI for archiving and distributing them.
+
+### The TESS baseline
+
+We use [public TESS/SPOC light curves for TIC 100100827](docs/TESS-LIVE-AUDIT.md) and a frozen [Astropy Box Least Squares](https://docs.astropy.org/en/stable/timeseries/bls.html) reference. Each sector is a different observing window of the same star. A search scores 2,000 trial orbital periods per sector, not 2,000 planets.
+
+![Sector 3 TESS brightness over time, overlapping Astropy and BRIK64 lab periodograms, and the phase-folded transit](docs/figures/tess-wasp18b-baseline-en.png)
+
+| Sector | Trial periods compared | Best trial period in both runs |
+| --- | ---: | ---: |
+| 2 | 2,000 | 0.942520952 days |
+| 3 | 2,000 | 0.943315773 days |
+
+In this bounded laboratory comparison, the BP1 engine matched Astropy bit for bit on trial period, BLS power, transit depth, transit duration, and transit time across these 4,000 trials. The table shows the best points on a fixed grid, not refined estimates of the planet’s orbital period. Sector 29 is not shown in this snapshot.
+
+**BRIK64 CLI scope.** The released CLI can audit supported logic. The figures come from a separate BP1 laboratory harness, not a run of the public CLI. The v0.1.6 goal is to translate the complete pinned Python analysis to monomers and reproduce it from the real FITS files without running the original Python code. Agreement with the frozen baseline does not establish better astronomical accuracy or a new discovery.
+
+**v0.2.0 goal: measure what changes when we edit the logic directly.** Starting from the same frozen baseline, one track edits Python; the other edits a Program Circuit Description (PCD), an explicit representation of the logic, then uses BP1 to generate runnable code. We plan to compare both with the same observations, compute and AI budget, including data held back from development:
+
+- **Engineering:** Can either track catch more silent errors, such as reporting twice the true period, or match the result with less time, memory, or AI usage?
+- **Measurement:** Can either track recover known periods or weaker transits more reliably on data it has not seen? Better analysis does not change the telescope's measurements.
+- **Exploration:** If a repeatable, previously unreported signal survives checks for instrumental noise, stellar activity, and eclipsing binaries, it may warrant independent follow-up. It is not a planet discovery.
+
+The benchmark is a comparison others can reproduce, even if neither track wins. Discovery is not a release requirement. To reproduce the current workflow, start with the [pinned TESS inputs](docs/TESS-LIVE-AUDIT.md) and [contributor guide](CONTRIBUTING.md).
+
 ## Audit with BRIK64 CLI v0.1.5
 
 `Audit my project with brik64.tech` starts the [public validate-first workflow](https://brik64.tech/agents/audit.md) with the [signed CLI](https://github.com/brik64/brik64/releases/tag/v0.1.5). For real observations and separate results for the Python and PCD tracks, start with [the pinned TESS inputs and scope](docs/TESS-LIVE-AUDIT.md). The v0.1.4 seed remains unchanged.
@@ -39,7 +74,7 @@ Existing software benchmarks show that code-generating models emit bugs, but the
 
 ## Purpose
 
-This repository contains a **pre-study methods protocol** and an **open-source offline measurement harness** (`silent_errors_tess`). It is a protocol draft and reports no empirical measurements.
+This repository contains a **pre-study methods protocol** and an **open-source offline measurement harness** (`silent_errors_tess`). The study is not complete. The figures above are baseline parity checks, not results from the main controlled study.
 
 The project sets out to:
 
@@ -61,7 +96,7 @@ Alongside the empirical protocol, the dual-track repository structure asks a com
 
 ## Method
 
-The protocol uses NASA's **Transiting Exoplanet Survey Satellite (TESS)** public photometry archived at MAST as its first testbed. The goal is not exoplanet discovery; TESS provides public data, a standard open Python stack (NumPy, SciPy, Astropy, Lightkurve), and known ground truth from confirmed-planet archive snapshots.
+The protocol uses NASA's **Transiting Exoplanet Survey Satellite (TESS)** public photometry archived at MAST as its first testbed. The primary benchmark is not an exoplanet search. TESS provides public data, a standard open Python stack (NumPy, SciPy, Astropy, Lightkurve), and known ground truth from confirmed-planet archive snapshots.
 
 ### Two-Arm Experimental Design
 
