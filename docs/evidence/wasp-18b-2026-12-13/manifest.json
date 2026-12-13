@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-13",
+  "sectors": [
+    {
+      "sector": 2,
+      "best_trial_index": 67,
+      "best_period_hex": "0x1.e2921b2ed42b4p-1",
+      "astropy_sha256": "43f73bddfb27c37c5fea70e040599be030a65e4d52e8821ed56f8266e7211bfd",
+      "research_sha256": "43f73bddfb27c37c5fea70e040599be030a65e4d52e8821ed56f8266e7211bfd"
+    },
+    {
+      "sector": 3,
+      "best_trial_index": 92,
+      "best_period_hex": "0x1.e2fa48f738100p-1",
+      "astropy_sha256": "e8403837396bbad6b83ca0d2d8b3f8c3b9123d2fc58581c9bcc10c2a9cb025bc",
+      "research_sha256": "e8403837396bbad6b83ca0d2d8b3f8c3b9123d2fc58581c9bcc10c2a9cb025bc"
+    },
+    {
+      "sector": 29,
+      "best_trial_index": 77,
+      "best_period_hex": "0x1.e1c370ce302a2p-1",
+      "astropy_sha256": "10009e6f263aeaea8d7bc16254f9da535188067fba0ae8afb9bb061ff655c90a",
+      "research_sha256": "10009e6f263aeaea8d7bc16254f9da535188067fba0ae8afb9bb061ff655c90a"
+    }
+  ]
+}

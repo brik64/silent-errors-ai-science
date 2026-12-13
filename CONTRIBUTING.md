@@ -21,7 +21,7 @@ pip install -e .
 pip install pytest
 ```
 
-`python -m pytest -q` tests the root package. Contributors to a track must run the applicable harness command; for Python:
+`python -m pytest -q` tests the root package. Use the [shared validation guide](harness/README.md) for both tracks. PCD needs its own hosted suite, not the Python runner. For the Python track:
 
 ```bash
 python3 harness/run_tests.py tracks/python
