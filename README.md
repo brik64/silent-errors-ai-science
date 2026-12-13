@@ -13,7 +13,11 @@ NASA's Transiting Exoplanet Survey Satellite (TESS) measures how stars brighten 
 
 ![Artist's impression of WASP-18 b near its star, with the planet’s orbital period, mass, radius, density, and discovery details](docs/figures/wasp-18b-host-and-catalog.jpg)
 
-*Artist’s impression, not a telescope image or a scale model. Physical parameters are from [Cortés-Zuleta et al. (2020)](https://arxiv.org/abs/2001.11112), not from this benchmark. [View the transit illustration](docs/figures/wasp-18b-transit-illustration.jpg).*
+*Artist’s impression, not a telescope image or a scale model. Physical parameters are from [Cortés-Zuleta et al. (2020)](https://arxiv.org/abs/2001.11112), not from this benchmark.*
+
+![Animated artist’s impression of WASP-18 b crossing in front of its host star HD 10069 from left to right](docs/figures/wasp-18b-transit.gif)
+
+*WASP-18 b in transit. This illustration compresses time and shows the viewing geometry, not telescope footage or a fitted orbit. [View the still illustration](docs/figures/wasp-18b-transit-illustration.jpg).*
 
 - **Discovery:** [Coel Hellier and the SuperWASP team, 2009](https://doi.org/10.1038/nature08245). The planet was found through transits, with radial-velocity follow-up to constrain its mass.
 - **Look it up:** [NASA planet profile](https://science.nasa.gov/exoplanet-catalog/wasp-18-b/) · [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/WASP-18) · [TESS public data at MAST](https://archive.stsci.edu/missions-and-data/tess/). Host star: **HD 10069**. TESS target: **TIC 100100827**.
@@ -23,18 +27,18 @@ NASA's Transiting Exoplanet Survey Satellite (TESS) measures how stars brighten 
 
 We use [public TESS/SPOC light curves for TIC 100100827](docs/TESS-LIVE-AUDIT.md) and a frozen [Astropy Box Least Squares](https://docs.astropy.org/en/stable/timeseries/bls.html) reference. Each sector is a different observing window of the same star. A search scores 2,000 trial orbital periods per sector, not 2,000 planets.
 
-![Sector 3 TESS brightness over time, overlapping Astropy and BRIK64 lab periodograms, and the phase-folded transit](docs/figures/tess-wasp18b-baseline-en.png)
+![Sector 3 TESS brightness over time, overlapping Astropy and BRIK64 CLI research periodograms, and the phase-folded transit](docs/figures/tess-wasp18b-baseline-en.png)
 
 | Sector | Trial periods compared | Best trial period in both runs |
 | --- | ---: | ---: |
 | 2 | 2,000 | 0.942520952 days |
 | 3 | 2,000 | 0.943315773 days |
 
-In this bounded laboratory comparison, the BP1 engine matched Astropy bit for bit on trial period, BLS power, transit depth, transit duration, and transit time across these 4,000 trials. The table shows the best points on a fixed grid, not refined estimates of the planet’s orbital period. Sector 29 is not shown in this snapshot.
+In this bounded laboratory comparison, the BRIK64 CLI research benchmark matched Astropy bit for bit on trial period, BLS power, transit depth, transit duration, and transit time across these 4,000 trials. The table shows the best points on a fixed grid, not refined estimates of the planet’s orbital period. Sector 29 is not shown in this snapshot.
 
-**BRIK64 CLI scope.** The released CLI can audit supported logic. The figures come from a separate BP1 laboratory harness, not a run of the public CLI. The v0.1.6 goal is to translate the complete pinned Python analysis to monomers and reproduce it from the real FITS files without running the original Python code. Agreement with the frozen baseline does not establish better astronomical accuracy or a new discovery.
+**BRIK64 CLI scope.** The released CLI can audit supported logic. The figures show pre-release laboratory results, not a run with the released CLI. The v0.1.6 goal is to translate the complete pinned Python analysis to monomers and reproduce it from the real FITS files without running the original Python code. Agreement with the frozen baseline does not establish better astronomical accuracy or a new discovery.
 
-**v0.2.0 goal: measure what changes when we edit the logic directly.** Starting from the same frozen baseline, one track edits Python; the other edits a Program Circuit Description (PCD), an explicit representation of the logic, then uses BP1 to generate runnable code. We plan to compare both with the same observations, compute and AI budget, including data held back from development:
+**v0.2.0 goal: measure what changes when we edit the logic directly.** Starting from the same frozen baseline, one track edits Python; the other edits a Program Circuit Description (PCD), an explicit representation of the logic, then generates runnable code from that description. We plan to compare both with the same observations, compute and AI budget, including data held back from development:
 
 - **Engineering:** Can either track catch more silent errors, such as reporting twice the true period, or match the result with less time, memory, or AI usage?
 - **Measurement:** Can either track recover known periods or weaker transits more reliably on data it has not seen? Better analysis does not change the telescope's measurements.
