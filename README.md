@@ -11,7 +11,24 @@ and catch plausible but wrong answers from AI-written code.</em></p>
 
 NASA's Transiting Exoplanet Survey Satellite (TESS) measures how stars brighten and dim. When a planet crosses in front of its star, the light dips. If those dips repeat, their spacing tells us how long the planet takes to orbit. We use public observations of [WASP-18 b](https://exoplanetarchive.ipac.caltech.edu/overview/WASP-18b), a known planet with an orbit of about 22 hours and 36 minutes, as a control. The analysis gets the light measurements, not the answer.
 
-**v0.1.6 goal: reproduce the analysis from raw inputs.** We compare BRIK64's BP1 engine with a frozen Python reference across a grid of 2,000 trial orbital periods per sector. These are possible answers for the same planet, not 2,000 planets. We compare the trial period, score, transit depth, transit duration, and transit time. Component checks are underway. The milestone is an end-to-end run that reads the real TESS files and selects the best period without calling the original Python code. Agreement with Python and agreement with an independent astronomical reference are separate checks.
+![Artist's impression of the gas giant WASP-18 b crossing the bright disk of its host star](docs/figures/wasp-18b-transit-illustration.jpg)
+
+*Artist’s impression, not a telescope image or a scientific simulation. [WASP-18 b](https://science.nasa.gov/exoplanet-catalog/wasp-18-b/) is a confirmed, extremely hot gas giant orbiting an F-type star. Its short period tells us how often it orbits, not what it is made of. Transit depth helps estimate the planet-to-star size ratio; radial-velocity observations help determine mass. The [discovery paper](https://doi.org/10.1038/nature08245) estimates about ten Jupiter masses; a [later transit analysis](https://arxiv.org/abs/2505.01544) puts the planet’s radius at about 9.8% of its star’s.*
+
+### The TESS baseline
+
+We use [public TESS/SPOC light curves for TIC 100100827](docs/TESS-LIVE-AUDIT.md) and a frozen [Astropy Box Least Squares](https://docs.astropy.org/en/stable/timeseries/bls.html) reference. Each sector is a different observing window of the same star. A search scores 2,000 trial orbital periods per sector, not 2,000 planets.
+
+![Sector 3 TESS brightness over time, overlapping Astropy and BRIK64 lab periodograms, and the phase-folded transit](docs/figures/tess-wasp18b-baseline-en.png)
+
+| Sector | Trial periods compared | Best trial period in both runs |
+| --- | ---: | ---: |
+| 2 | 2,000 | 0.942520952 days |
+| 3 | 2,000 | 0.943315773 days |
+
+In this bounded laboratory comparison, the BP1 engine matched Astropy bit for bit on trial period, BLS power, transit depth, transit duration, and transit time across these 4,000 trials. The table shows the best points on a fixed grid, not refined estimates of the planet’s orbital period. Sector 29 is not shown in this snapshot.
+
+**BRIK64 CLI scope.** The released CLI can audit supported logic. The figures come from a separate BP1 laboratory harness, not a run of the public CLI. The v0.1.6 goal is to translate the complete pinned Python analysis to monomers and reproduce it from the real FITS files without running the original Python code. Agreement with the frozen baseline does not establish better astronomical accuracy or a new discovery.
 
 **v0.2.0 goal: measure what changes when we edit the logic directly.** Starting from the same frozen baseline, one track edits Python; the other edits a Program Circuit Description (PCD), an explicit representation of the logic, then uses BP1 to generate runnable code. We plan to compare both with the same observations, compute and AI budget, including data held back from development:
 
@@ -53,7 +70,7 @@ Existing software benchmarks show that code-generating models emit bugs, but the
 
 ## Purpose
 
-This repository contains a **pre-study methods protocol** and an **open-source offline measurement harness** (`silent_errors_tess`). It is a protocol draft and reports no empirical measurements.
+This repository contains a **pre-study methods protocol** and an **open-source offline measurement harness** (`silent_errors_tess`). The study is not complete. The figures above are baseline parity checks, not results from the main controlled study.
 
 The project sets out to:
 
