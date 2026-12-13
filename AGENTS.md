@@ -150,7 +150,7 @@ The primary contrast is $\Delta R = R_{\text{silent}}^{\text{unreviewed}} - R_{\
 
 ### What Is Being Done Right Now (Honest Status)
 
-**This repository reports no measurements.** Every file in the tree reflects a pre-study methods protocol and an offline-first measurement harness:
+**This repository reports no measured silent-error rate from the controlled study.** The README links a separate laboratory parity snapshot on a known planet. That snapshot is not the controlled study or a release test. The protocol artifacts are:
 
 - **Package & defaults:** `pyproject.toml` and `silent_errors_tess/__init__.py` are at version `0.1.0`. `silent_errors_tess/protocol_defaults.json` sets `"protocol_version": "0.1.0-draft"` and `"status": "protocol_only_no_measurements"`.
 - **Offline harness & tests:** The Python package `silent_errors_tess`, its CLI (`python -m silent_errors_tess` / `silent-errors-tess`), and a deterministic offline `pytest` suite exist in this repository. No live MAST scoring of agent pipelines and no empirical results are recorded here.
@@ -184,7 +184,7 @@ After installation, the CLI is exposed both as `python -m silent_errors_tess` an
 
 ### CLI Subcommands and Flags
 
-All subcommands run **offline by default**. Only `fetch --allow-network` enables network access to MAST. Candidate pipelines executed by `report` run in isolated subprocesses with `socket.socket` and `socket.create_connection` blocked (`disable_network=True`).
+All subcommands run **offline by default**. Only `fetch --allow-network` enables network access to MAST. Candidate pipelines executed by `report` run in separate subprocesses. The default `disable_network=True` blocks common Python networking APIs; it is not OS-enforced isolation or a security sandbox.
 
 ```bash
 python -m silent_errors_tess --help

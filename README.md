@@ -57,7 +57,7 @@ Alongside the empirical protocol, the dual-track repository structure asks a com
 
 ## Method
 
-The protocol uses NASA's **Transiting Exoplanet Survey Satellite (TESS)** public photometry archived at MAST as its first testbed. The primary benchmark is not an exoplanet search. TESS provides public data, a standard open Python stack (NumPy, SciPy, Astropy, Lightkurve), and known ground truth from confirmed-planet archive snapshots.
+The protocol uses NASA's **Transiting Exoplanet Survey Satellite (TESS)** public photometry archived at MAST as its first testbed. The primary benchmark is not an exoplanet search. TESS provides public data, a standard open Python stack (NumPy, SciPy, Astropy, Lightkurve), and catalogued measurements, with uncertainty, from confirmed-planet archive snapshots.
 
 ### Two-Arm Experimental Design
 
@@ -82,7 +82,7 @@ Code-generating models receive one frozen prompt and pinned input light curves, 
 | `incomplete_output` | Exit code zero, but required fields are missing, unparseable, or non-finite. | No (reported separately) |
 | `invalid_analysis` | Exit code zero, but output violates basic validity (such as hard-coded constants). | No (reported separately) |
 
-5. **Offline and pinned execution:** Candidate scripts run in isolated subprocesses with network sockets blocked. Every report records Python and package versions, RNG seeds, and SHA-256 checksums of all inputs and candidate scripts. Any zero-denominator cell is printed explicitly as not run rather than zero.
+5. **Offline and pinned execution:** Candidate scripts run in separate subprocesses. The runner blocks common Python networking calls by default; this is not operating-system network isolation or a security sandbox. Reports record the Python and dependency versions, the configured seed, and SHA-256 checksums for the supplied inputs and candidate scripts. Any zero-denominator cell is printed explicitly as not run rather than zero.
 
 ### Concrete Example (Illustrative)
 
@@ -144,8 +144,9 @@ We use [public TESS/SPOC light curves for TIC 100100827](docs/TESS-LIVE-AUDIT.md
 | --- | ---: | ---: |
 | 2 | 2,000 | 0.942520952 days |
 | 3 | 2,000 | 0.943315773 days |
+| 29 | 2,000 | 0.940944219 days |
 
-In this bounded laboratory comparison, the BRIK64 CLI research benchmark matched Astropy bit for bit on trial period, BLS power, transit depth, transit duration, and transit time across these 4,000 trials. The table shows the best points on a fixed grid, not refined estimates of the planet’s orbital period. Sector 29 is not shown in this snapshot.
+In this bounded laboratory comparison, the BRIK64 CLI research benchmark matched Astropy bit for bit on trial period, BLS power, transit depth, transit duration, and transit time across these 6,000 trials. The table shows the best points on a fixed grid, not refined estimates of the planet’s orbital period. The image shows only sector 3. [Download the dated evidence and verify the exported comparison](docs/evidence/wasp-18b-2026-12-13/README.md) with `python3 harness/verify_tess_baseline.py`. This checks the deposited results; it does not rerun the analysis from FITS.
 
 **BRIK64 CLI scope.** The released CLI can audit supported logic. The figures show pre-release laboratory results, not a run with the released CLI. The v0.1.6 goal is to translate the complete pinned Python analysis to monomers and reproduce it from the real FITS files without running the original Python code. Agreement with the frozen baseline does not establish better astronomical accuracy or a new discovery.
 
@@ -155,7 +156,7 @@ In this bounded laboratory comparison, the BRIK64 CLI research benchmark matched
 - **Measurement:** Can either track recover known periods or weaker transits more reliably on data it has not seen? Better analysis does not change the telescope's measurements.
 - **Exploration:** If a repeatable, previously unreported signal survives checks for instrumental noise, stellar activity, and eclipsing binaries, it may warrant independent follow-up. It is not a planet discovery.
 
-The benchmark is a comparison others can reproduce, even if neither track wins. Discovery is not a release requirement. To reproduce the current workflow, start with the [pinned TESS inputs](docs/TESS-LIVE-AUDIT.md) and [contributor guide](CONTRIBUTING.md).
+The two-track study can be informative even if neither track wins. Discovery is not a release requirement. For the public workflow, see the [pinned TESS inputs](docs/TESS-LIVE-AUDIT.md) and [contributor guide](CONTRIBUTING.md). The released CLI checks bounded PCD cases; it cannot regenerate the lab results from FITS.
 
 ## Audit with BRIK64 CLI v0.1.5
 
@@ -208,7 +209,7 @@ BRIK64 is Software Logic Evidence Infrastructure. It turns selected requirements
 ## Get Involved in 3 Steps
 
 1. **Read:** Review [CONTRIBUTING.md](CONTRIBUTING.md) and pick either the Python track or the PCD logic track.
-2. **Run the harness:** Execute the offline test suite locally (`python3 harness/run_tests.py seed/python` and `python3 harness/run_tests.py tracks/python`) to verify your environment.
+2. **Validate your track:** Use the [shared validation guide](harness/README.md) for the offline Python suites or the bounded PCD CLI suite.
 3. **Open a PR:** Submit your change inside your chosen track with the required PR declaration, without editing the frozen seed or shared harness.
 
 ## Quick Start for Contributors
@@ -220,7 +221,7 @@ pip install -e .
 pip install pytest
 ```
 
-`python -m pytest -q` tests the root package. `python3 harness/run_tests.py tracks/python` tests the Python track; contributors to a track must run the harness command for their track.
+`python -m pytest -q` tests the root package. The [shared validation guide](harness/README.md) gives separate commands for checking the frozen Python seed, the live Python track, and the bounded PCD cases.
 
 1. Click **Fork** at the top right of `brik64/silent-errors-ai-science` on GitHub.
 2. Clone your fork and create a branch:
@@ -232,11 +233,7 @@ git checkout -b my-change
 ```
 
 3. Make your edits only inside `tracks/python` or `tracks/pcd` (never edit `seed/`, `harness/`, or `tests/`).
-4. Run the offline test harness:
-
-```bash
-python3 harness/run_tests.py tracks/python
-```
+4. Run the appropriate command in the [shared validation guide](harness/README.md). Python tests run offline after setup. Hosted PCD validation is a separate step, and an inconclusive verdict does not count as a pass.
 
 5. Commit, push, and open a pull request to `brik64/silent-errors-ai-science` `main`:
 
@@ -267,7 +264,7 @@ git push origin my-change
 
 ## Contributors
 
-Every merged pull request puts you on this wall, whether you are a human contributor or an AI agent.
+The contributor wall reflects the commit attribution reported by GitHub. Human and AI-assisted contributions follow the same disclosure rules.
 
 <a href="https://github.com/brik64/silent-errors-ai-science/graphs/contributors"><img src="https://contrib.rocks/image?repo=brik64/silent-errors-ai-science" alt="Contributors" /></a>
 

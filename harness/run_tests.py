@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""Run the repository pytest suite against a target Python tree.
-
-Usage:
-    python3 harness/run_tests.py <python-tree-dir> [pytest-args...]
-
-Example:
-    python3 harness/run_tests.py seed/python -v
-    python3 harness/run_tests.py tracks/python -v
-"""
+"""Run the shared pytest suite against the requested Python checkout."""
 
 from __future__ import annotations
 
@@ -15,6 +7,28 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+
+
+_BOOTSTRAP = """
+import importlib.util
+import sys
+from pathlib import Path
+
+expected = Path(sys.argv[1]).resolve()
+spec = importlib.util.find_spec("silent_errors_tess")
+if spec is None or spec.origin is None or Path(spec.origin).resolve() != expected:
+    actual = None if spec is None else spec.origin
+    raise SystemExit(f"Wrong Python package: expected {expected}; resolved {actual}")
+
+import silent_errors_tess
+import pytest
+
+actual = Path(silent_errors_tess.__file__).resolve()
+if actual != expected:
+    raise SystemExit(f"Wrong Python package: expected {expected}; loaded {actual}")
+print(f"[harness] imported_package={actual}", flush=True)
+raise SystemExit(pytest.main(sys.argv[2:]))
+"""
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -28,33 +42,37 @@ def main(argv: list[str] | None = None) -> int:
 
     repo_root = Path(__file__).resolve().parent.parent
     target_tree = (repo_root / args[0]).resolve()
-    pkg_dir = target_tree / "silent_errors_tess"
-    if not pkg_dir.is_dir():
+    init = target_tree / "silent_errors_tess" / "__init__.py"
+    if not init.is_file():
         print(
-            f"Error: {target_tree} does not contain a silent_errors_tess/ package.",
+            f"Error: {target_tree} does not contain a silent_errors_tess/ Python package. "
+            "For PCD, see harness/README.md.",
             file=sys.stderr,
         )
         return 2
 
-    pytest_args = args[1:]
     env = os.environ.copy()
-    existing_pp = env.get("PYTHONPATH", "")
-    env["PYTHONPATH"] = (
-        f"{target_tree}{os.pathsep}{existing_pp}" if existing_pp else str(target_tree)
+    # Do not let the repository root shadow the requested package. Subprocesses
+    # spawned by the tests inherit this too.
+    env["PYTHONSAFEPATH"] = "1"
+    existing_pp = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = os.pathsep.join(
+        (str(target_tree), existing_pp) if existing_pp else (str(target_tree),)
     )
 
     cmd = [
         sys.executable,
-        "-m",
-        "pytest",
+        "-P",
+        "-c",
+        _BOOTSTRAP,
+        str(init),
         "-o",
         "pythonpath=",
         str(repo_root / "tests"),
-        *pytest_args,
+        *args[1:],
     ]
-    print(f"[harness] target_tree={target_tree}")
-    print(f"[harness] cmd={' '.join(cmd)}")
-    return subprocess.call(cmd, cwd=str(repo_root), env=env)
+    print(f"[harness] target_tree={target_tree}", flush=True)
+    return subprocess.call(cmd, cwd=repo_root, env=env)
 
 
 if __name__ == "__main__":
