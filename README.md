@@ -11,9 +11,13 @@ and catch plausible but wrong answers from AI-written code.</em></p>
 
 NASA's Transiting Exoplanet Survey Satellite (TESS) measures how stars brighten and dim. When a planet crosses in front of its star, the light dips. If those dips repeat, their spacing tells us how long the planet takes to orbit. We use public observations of [WASP-18 b](https://exoplanetarchive.ipac.caltech.edu/overview/WASP-18b), a known planet with an orbit of about 22 hours and 36 minutes, as a control. The analysis gets the light measurements, not the answer.
 
-![Artist's impression of the gas giant WASP-18 b crossing the bright disk of its host star](docs/figures/wasp-18b-transit-illustration.jpg)
+![Artist's impression of WASP-18 b near its star, with the planet’s orbital period, mass, radius, density, and discovery details](docs/figures/wasp-18b-host-and-catalog.jpg)
 
-*Artist’s impression, not a telescope image or a scientific simulation. [WASP-18 b](https://science.nasa.gov/exoplanet-catalog/wasp-18-b/) is a confirmed, extremely hot gas giant orbiting an F-type star. Its short period tells us how often it orbits, not what it is made of. Transit depth helps estimate the planet-to-star size ratio; radial-velocity observations help determine mass. The [discovery paper](https://doi.org/10.1038/nature08245) estimates about ten Jupiter masses; a [later transit analysis](https://arxiv.org/abs/2505.01544) puts the planet’s radius at about 9.8% of its star’s.*
+*Artist’s impression, not a telescope image or a scale model. Physical parameters are from [Cortés-Zuleta et al. (2020)](https://arxiv.org/abs/2001.11112), not from this benchmark. [View the transit illustration](docs/figures/wasp-18b-transit-illustration.jpg).*
+
+- **Discovery:** [Coel Hellier and the SuperWASP team, 2009](https://doi.org/10.1038/nature08245). The planet was found through transits, with radial-velocity follow-up to constrain its mass.
+- **Look it up:** [NASA planet profile](https://science.nasa.gov/exoplanet-catalog/wasp-18-b/) · [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/WASP-18) · [TESS public data at MAST](https://archive.stsci.edu/missions-and-data/tess/). Host star: **HD 10069**. TESS target: **TIC 100100827**.
+- **Data credit:** We thank NASA’s TESS mission and Science Processing Operations Center (SPOC) for the public light curves, and the Mikulski Archive for Space Telescopes (MAST) at STScI for archiving and distributing them.
 
 ### The TESS baseline
 
