@@ -15,6 +15,8 @@ A BRIK64 open project on silent errors in AI-written scientific analysis.
 
 **Exit code: 0. Orbit: wrong.** The AI said seven days. The test signal said three and a half.
 
+**[Inspect the five checks](docs/evidence/period-alias-cli-016/)** · Four matched. One deliberately wrong expectation was rejected. The audited Python file kept the same SHA-256 digest.
+
 That illustrative case makes the point: nothing has to crash for the answer to be wrong.
 
 Silent Errors is a BRIK64 research project about scientific code that runs without complaint and still gets the answer wrong. We use synthetic signals with known answers and public NASA TESS data to test the same analysis with and without a review checklist. We also compare two ways to maintain the same program from a frozen starting point: editing the Python directly or editing its logic as a PCD. The goal is to find which checks catch plausible wrong answers, how those errors happen, and whether making the logic explicit makes them easier to spot before they end up in a paper.
