@@ -1,0 +1,5058 @@
+{
+  "format": "brik64.technical-blueprint-document",
+  "document_schema_version": "0.1.0-draft",
+  "format_version": "0.1.6",
+  "layout_revision": "REV_K_SECTION_CONTRACT",
+  "output_status": "PRINT_PREVIEW_NOT_FINAL_LAYOUT",
+  "product": {
+    "name": "BRIK64 Logic Blueprint",
+    "website": "https://brik64.tech",
+    "page_format": "A4_LANDSCAPE"
+  },
+  "identity": {
+    "project_name": "silent-errors-ai-science",
+    "repository": null,
+    "module": "scoring_period_alias",
+    "iteration": null,
+    "source_commit": "6d6cac65399c884bb48bafdc7e14aca94530e2be",
+    "source_revision": {
+      "commit": "6d6cac65399c884bb48bafdc7e14aca94530e2be",
+      "tree": "6f2b9407f50b0d02c10fdac35324544759a7fee9",
+      "branch": "main",
+      "proof_status": "VERIFIED_LOCAL_GIT_BLOBS",
+      "verified_file_count": 1
+    },
+    "run_id": "BRIK64-RULE-PERIOD-ALIAS-01-20261215-d912e6",
+    "created_at": "2026-12-15T19:28:57.128Z",
+    "cli_version": "0.1.6",
+    "agent": null,
+    "llm": null
+  },
+  "scope": {
+    "type": "SCOPED_VALIDATION",
+    "purpose": null,
+    "method": null,
+    "mapping": "NOT_EVALUATED",
+    "rule_id": "RULE-PERIOD-ALIAS-01",
+    "evidence_scope": "independent_rule"
+  },
+  "sections": [
+    {
+      "id": "V00",
+      "title": "Project map"
+    },
+    {
+      "id": "S01",
+      "title": "Project description"
+    },
+    {
+      "id": "S00",
+      "title": "Drawing register"
+    },
+    {
+      "id": "S10",
+      "title": "Integrity verification"
+    },
+    {
+      "id": "V01",
+      "title": "Current logic"
+    },
+    {
+      "id": "V02",
+      "title": "Verification"
+    },
+    {
+      "id": "V03",
+      "title": "EVA monomer composition"
+    },
+    {
+      "id": "V04",
+      "title": "PCD assembly"
+    },
+    {
+      "id": "V05",
+      "title": "Proposed logic correction"
+    },
+    {
+      "id": "S05",
+      "title": "Source and PCD register"
+    },
+    {
+      "id": "S07",
+      "title": "Acceptance and receipt register"
+    },
+    {
+      "id": "S08",
+      "title": "Document-control assessment"
+    },
+    {
+      "id": "S09",
+      "title": "Frameworks and compliance"
+    }
+  ],
+  "views": {
+    "V00": {
+      "status": "AVAILABLE",
+      "file": "technical-project-map.mmd",
+      "sha256": "e7cb53d44c764c6aabace8589522a8fe79a22ecdcaa901463dfa8509b5f30c44",
+      "inline": "flowchart LR\n  N01[\"N01. SUBJECT:<br/>silent-errors-ai-science\"]\n  N02[\"N02. SCOPE:<br/>scoring_period_alias\"]\n  N03[\"N03. EVIDENCE:<br/>5 cases in scope\"]\n  N01 --> N02 --> N03\n"
+    },
+    "V01": {
+      "status": "AVAILABLE",
+      "file": "technical-logic-current.mmd",
+      "sha256": "808cb6e368492b0024f49b8f1421ae528dd2a367833af357d693ee1dd9b6d01b",
+      "inline": "flowchart TD\n  S[\"S. ENTRY:<br/>scoring_period_alias<br/>NOT_EVALUATED\"]\n  L1[\"L1. BIND:<br/>measured<br/>MATCH_IN_CASES\"]\n  L2[\"L2. BIND:<br/>truth<br/>MATCH_IN_CASES\"]\n  L3[\"L3. BIND:<br/>tau<br/>MATCH_IN_CASES\"]\n  L4[\"L4. BIND:<br/>alias_mode<br/>MATCH_IN_CASES\"]\n  D1[\"D1. DECISION:<br/>truth #60;= 0<br/>MATCH_IN_CASES\"]\n  O1[\"O1. OUTPUT:<br/>0: reject<br/>MATCH_IN_CASES\"]\n  D2[\"D2. DECISION:<br/>tau #60; 0<br/>MATCH_IN_CASES\"]\n  O2[\"O2. OUTPUT:<br/>0: reject<br/>NOT_EVALUATED\"]\n  L5[\"L5. BIND:<br/>diff<br/>MATCH_IN_CASES\"]\n  D3[\"D3. DECISION:<br/>diff #60; 0<br/>MATCH_IN_CASES\"]\n  L6[\"L6. BIND:<br/>abs_diff<br/>NOT_EVALUATED\"]\n  D4[\"D4. DECISION:<br/>abs_diff * 1000000 #60;= tau * truth<br/>NOT_EVALUATED\"]\n  O3[\"O3. OUTPUT:<br/>1: pass<br/>NOT_EVALUATED\"]\n  D5[\"D5. DECISION:<br/>alias_mode == 0<br/>NOT_EVALUATED\"]\n  O4[\"O4. OUTPUT:<br/>0: reject<br/>NOT_EVALUATED\"]\n  L7[\"L7. BIND:<br/>diff2<br/>NOT_EVALUATED\"]\n  D6[\"D6. DECISION:<br/>diff2 #60; 0<br/>NOT_EVALUATED\"]\n  L8[\"L8. BIND:<br/>abs2<br/>NOT_EVALUATED\"]\n  D7[\"D7. DECISION:<br/>abs2 * 1000000 #60;= tau * truth<br/>NOT_EVALUATED\"]\n  O5[\"O5. OUTPUT:<br/>1: pass<br/>NOT_EVALUATED\"]\n  O6[\"O6. OUTPUT:<br/>0: reject<br/>NOT_EVALUATED\"]\n  D8[\"D8. DECISION:<br/>diff2 * 1000000 #60;= tau * truth<br/>NOT_EVALUATED\"]\n  O7[\"O7. OUTPUT:<br/>1: pass<br/>NOT_EVALUATED\"]\n  O8[\"O8. OUTPUT:<br/>0: reject<br/>NOT_EVALUATED\"]\n  D9[\"D9. DECISION:<br/>diff * 1000000 #60;= tau * truth<br/>MATCH_IN_CASES\"]\n  O9[\"O9. OUTPUT:<br/>1: pass<br/>MATCH_IN_CASES\"]\n  D10[\"D10. DECISION:<br/>alias_mode == 0<br/>OBSERVED_MISMATCH\"]\n  O10[\"O10. OUTPUT:<br/>0: reject<br/>OBSERVED_MISMATCH\"]\n  L9[\"L9. BIND:<br/>diff_half<br/>MATCH_IN_CASES\"]\n  D11[\"D11. DECISION:<br/>diff_half #60; 0<br/>MATCH_IN_CASES\"]\n  L10[\"L10. BIND:<br/>abs_h<br/>NOT_EVALUATED\"]\n  D12[\"D12. DECISION:<br/>abs_h * 1000000 #60;= tau * truth * 2<br/>NOT_EVALUATED\"]\n  O11[\"O11. OUTPUT:<br/>1: pass<br/>NOT_EVALUATED\"]\n  O12[\"O12. OUTPUT:<br/>0: reject<br/>NOT_EVALUATED\"]\n  D13[\"D13. DECISION:<br/>diff_half * 1000000 #60;= tau * truth * 2<br/>MATCH_IN_CASES\"]\n  O13[\"O13. OUTPUT:<br/>1: pass<br/>MATCH_IN_CASES\"]\n  O14[\"O14. OUTPUT:<br/>0: reject<br/>NOT_EVALUATED\"]\n  S --> L1\n  L1 --> L2\n  L2 --> L3\n  L3 --> L4\n  L4 --> D1\n  D1 -->|Yes| O1\n  D1 -->|No| D2\n  D2 -->|Yes| O2\n  D2 -->|No| L5\n  L5 --> D3\n  D3 -->|Yes| L6\n  L6 --> D4\n  D4 -->|Yes| O3\n  D4 -->|No| D5\n  D5 -->|Yes| O4\n  D5 -->|No| L7\n  L7 --> D6\n  D6 -->|Yes| L8\n  L8 --> D7\n  D7 -->|Yes| O5\n  D7 -->|No| O6\n  D6 -->|No| D8\n  D8 -->|Yes| O7\n  D8 -->|No| O8\n  D3 -->|No| D9\n  D9 -->|Yes| O9\n  D9 -->|No| D10\n  D10 -->|Yes| O10\n  D10 -->|No| L9\n  L9 --> D11\n  D11 -->|Yes| L10\n  L10 --> D12\n  D12 -->|Yes| O11\n  D12 -->|No| O12\n  D11 -->|No| D13\n  D13 -->|Yes| O13\n  D13 -->|No| O14\n  classDef failed fill:#fee4e2,stroke:#b42318,color:#7a271a\n  classDef amber fill:#fef0c7,stroke:#b54708,color:#7a2e0e\n  classDef green fill:#d1fadf,stroke:#039855,color:#054f31\n  classDef gray fill:#f1f5f9,stroke:#64748b,color:#334155\n  class S gray\n  class L1 green\n  class L2 green\n  class L3 green\n  class L4 green\n  class D1 green\n  class O1 green\n  class D2 green\n  class O2 gray\n  class L5 green\n  class D3 green\n  class L6 gray\n  class D4 gray\n  class O3 gray\n  class D5 gray\n  class O4 gray\n  class L7 gray\n  class D6 gray\n  class L8 gray\n  class D7 gray\n  class O5 gray\n  class O6 gray\n  class D8 gray\n  class O7 gray\n  class O8 gray\n  class D9 green\n  class O9 green\n  class D10 failed\n  class O10 failed\n  class L9 green\n  class D11 green\n  class L10 gray\n  class D12 gray\n  class O11 gray\n  class O12 gray\n  class D13 green\n  class O13 green\n  class O14 gray\n",
+      "graph": {
+        "nodes": [
+          {
+            "id": "S",
+            "kind": "ENTRY",
+            "detail": "scoring_period_alias",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "L1",
+            "kind": "BIND",
+            "detail": "measured",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "valid_exact_3500_strict",
+                "alias_7000_strict_reject",
+                "alias_7000_harmonic_accept",
+                "boundary_negative_truth"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "L2",
+            "kind": "BIND",
+            "detail": "truth",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "valid_exact_3500_strict",
+                "alias_7000_strict_reject",
+                "alias_7000_harmonic_accept",
+                "boundary_negative_truth"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "L3",
+            "kind": "BIND",
+            "detail": "tau",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "valid_exact_3500_strict",
+                "alias_7000_strict_reject",
+                "alias_7000_harmonic_accept",
+                "boundary_negative_truth"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "L4",
+            "kind": "BIND",
+            "detail": "alias_mode",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "valid_exact_3500_strict",
+                "alias_7000_strict_reject",
+                "alias_7000_harmonic_accept",
+                "boundary_negative_truth"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D1",
+            "kind": "DECISION",
+            "detail": "truth <= 0",
+            "source": "seed/python/silent_errors_tess/scoring.py:144",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "valid_exact_3500_strict",
+                "alias_7000_strict_reject",
+                "alias_7000_harmonic_accept",
+                "boundary_negative_truth"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O1",
+            "kind": "OUTPUT",
+            "detail": "0: reject",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "boundary_negative_truth"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D2",
+            "kind": "DECISION",
+            "detail": "tau < 0",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "valid_exact_3500_strict",
+                "alias_7000_strict_reject",
+                "alias_7000_harmonic_accept"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O2",
+            "kind": "OUTPUT",
+            "detail": "0: reject",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "L5",
+            "kind": "BIND",
+            "detail": "diff",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "valid_exact_3500_strict",
+                "alias_7000_strict_reject",
+                "alias_7000_harmonic_accept"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D3",
+            "kind": "DECISION",
+            "detail": "diff < 0",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "valid_exact_3500_strict",
+                "alias_7000_strict_reject",
+                "alias_7000_harmonic_accept"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "L6",
+            "kind": "BIND",
+            "detail": "abs_diff",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D4",
+            "kind": "DECISION",
+            "detail": "abs_diff * 1000000 <= tau * truth",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O3",
+            "kind": "OUTPUT",
+            "detail": "1: pass",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D5",
+            "kind": "DECISION",
+            "detail": "alias_mode == 0",
+            "source": "seed/python/silent_errors_tess/scoring.py:170",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O4",
+            "kind": "OUTPUT",
+            "detail": "0: reject",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "L7",
+            "kind": "BIND",
+            "detail": "diff2",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D6",
+            "kind": "DECISION",
+            "detail": "diff2 < 0",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "L8",
+            "kind": "BIND",
+            "detail": "abs2",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D7",
+            "kind": "DECISION",
+            "detail": "abs2 * 1000000 <= tau * truth",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O5",
+            "kind": "OUTPUT",
+            "detail": "1: pass",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O6",
+            "kind": "OUTPUT",
+            "detail": "0: reject",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D8",
+            "kind": "DECISION",
+            "detail": "diff2 * 1000000 <= tau * truth",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O7",
+            "kind": "OUTPUT",
+            "detail": "1: pass",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O8",
+            "kind": "OUTPUT",
+            "detail": "0: reject",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D9",
+            "kind": "DECISION",
+            "detail": "diff * 1000000 <= tau * truth",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "valid_exact_3500_strict",
+                "alias_7000_strict_reject",
+                "alias_7000_harmonic_accept"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O9",
+            "kind": "OUTPUT",
+            "detail": "1: pass",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "valid_exact_3500_strict"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D10",
+            "kind": "DECISION",
+            "detail": "alias_mode == 0",
+            "source": "seed/python/silent_errors_tess/scoring.py:170",
+            "status": "OBSERVED_MISMATCH",
+            "cases": {
+              "mismatch": [
+                "violation_alias_7000_strict_if_expected_pass"
+              ],
+              "match": [
+                "alias_7000_strict_reject",
+                "alias_7000_harmonic_accept"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O10",
+            "kind": "OUTPUT",
+            "detail": "0: reject",
+            "source": "",
+            "status": "OBSERVED_MISMATCH",
+            "cases": {
+              "mismatch": [
+                "violation_alias_7000_strict_if_expected_pass"
+              ],
+              "match": [
+                "alias_7000_strict_reject"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "L9",
+            "kind": "BIND",
+            "detail": "diff_half",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "alias_7000_harmonic_accept"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D11",
+            "kind": "DECISION",
+            "detail": "diff_half < 0",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "alias_7000_harmonic_accept"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "L10",
+            "kind": "BIND",
+            "detail": "abs_h",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D12",
+            "kind": "DECISION",
+            "detail": "abs_h * 1000000 <= tau * truth * 2",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O11",
+            "kind": "OUTPUT",
+            "detail": "1: pass",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O12",
+            "kind": "OUTPUT",
+            "detail": "0: reject",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "D13",
+            "kind": "DECISION",
+            "detail": "diff_half * 1000000 <= tau * truth * 2",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "alias_7000_harmonic_accept"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O13",
+            "kind": "OUTPUT",
+            "detail": "1: pass",
+            "source": "",
+            "status": "MATCH_IN_CASES",
+            "cases": {
+              "mismatch": [],
+              "match": [
+                "alias_7000_harmonic_accept"
+              ],
+              "inconclusive": []
+            }
+          },
+          {
+            "id": "O14",
+            "kind": "OUTPUT",
+            "detail": "0: reject",
+            "source": "",
+            "status": "NOT_EVALUATED",
+            "cases": {
+              "mismatch": [],
+              "match": [],
+              "inconclusive": []
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "S",
+            "to": "L1",
+            "label": ""
+          },
+          {
+            "from": "L1",
+            "to": "L2",
+            "label": ""
+          },
+          {
+            "from": "L2",
+            "to": "L3",
+            "label": ""
+          },
+          {
+            "from": "L3",
+            "to": "L4",
+            "label": ""
+          },
+          {
+            "from": "L4",
+            "to": "D1",
+            "label": ""
+          },
+          {
+            "from": "D1",
+            "to": "O1",
+            "label": "Yes"
+          },
+          {
+            "from": "D1",
+            "to": "D2",
+            "label": "No"
+          },
+          {
+            "from": "D2",
+            "to": "O2",
+            "label": "Yes"
+          },
+          {
+            "from": "D2",
+            "to": "L5",
+            "label": "No"
+          },
+          {
+            "from": "L5",
+            "to": "D3",
+            "label": ""
+          },
+          {
+            "from": "D3",
+            "to": "L6",
+            "label": "Yes"
+          },
+          {
+            "from": "L6",
+            "to": "D4",
+            "label": ""
+          },
+          {
+            "from": "D4",
+            "to": "O3",
+            "label": "Yes"
+          },
+          {
+            "from": "D4",
+            "to": "D5",
+            "label": "No"
+          },
+          {
+            "from": "D5",
+            "to": "O4",
+            "label": "Yes"
+          },
+          {
+            "from": "D5",
+            "to": "L7",
+            "label": "No"
+          },
+          {
+            "from": "L7",
+            "to": "D6",
+            "label": ""
+          },
+          {
+            "from": "D6",
+            "to": "L8",
+            "label": "Yes"
+          },
+          {
+            "from": "L8",
+            "to": "D7",
+            "label": ""
+          },
+          {
+            "from": "D7",
+            "to": "O5",
+            "label": "Yes"
+          },
+          {
+            "from": "D7",
+            "to": "O6",
+            "label": "No"
+          },
+          {
+            "from": "D6",
+            "to": "D8",
+            "label": "No"
+          },
+          {
+            "from": "D8",
+            "to": "O7",
+            "label": "Yes"
+          },
+          {
+            "from": "D8",
+            "to": "O8",
+            "label": "No"
+          },
+          {
+            "from": "D3",
+            "to": "D9",
+            "label": "No"
+          },
+          {
+            "from": "D9",
+            "to": "O9",
+            "label": "Yes"
+          },
+          {
+            "from": "D9",
+            "to": "D10",
+            "label": "No"
+          },
+          {
+            "from": "D10",
+            "to": "O10",
+            "label": "Yes"
+          },
+          {
+            "from": "D10",
+            "to": "L9",
+            "label": "No"
+          },
+          {
+            "from": "L9",
+            "to": "D11",
+            "label": ""
+          },
+          {
+            "from": "D11",
+            "to": "L10",
+            "label": "Yes"
+          },
+          {
+            "from": "L10",
+            "to": "D12",
+            "label": ""
+          },
+          {
+            "from": "D12",
+            "to": "O11",
+            "label": "Yes"
+          },
+          {
+            "from": "D12",
+            "to": "O12",
+            "label": "No"
+          },
+          {
+            "from": "D11",
+            "to": "D13",
+            "label": "No"
+          },
+          {
+            "from": "D13",
+            "to": "O13",
+            "label": "Yes"
+          },
+          {
+            "from": "D13",
+            "to": "O14",
+            "label": "No"
+          }
+        ]
+      }
+    },
+    "V02": {
+      "status": "AVAILABLE"
+    },
+    "V03": {
+      "status": "EVA_TOPOLOGY_NOT_RECORDED",
+      "circuits": [
+        {
+          "case_id": "valid_exact_3500_strict",
+          "role": "actual",
+          "circuit_name": "scoring_period_alias",
+          "source_sha256": "bc26d013398bcc88986568fc21c932b52d0a84ed2118f747dd4cfc39d83a0c36",
+          "declared_monomer_ids": [],
+          "declared_calls": [],
+          "unbound_operation_count": 35,
+          "binding": "DECLARATIONS_ONLY",
+          "evaluation": "NOT_PROVEN_BY_INVENTORY"
+        },
+        {
+          "case_id": "alias_7000_strict_reject",
+          "role": "actual",
+          "circuit_name": "scoring_period_alias",
+          "source_sha256": "6cf73e0f6c1e1f1bf3ec349a14cec54d6336f2390eb6f51d96a54c5be4a28505",
+          "declared_monomer_ids": [],
+          "declared_calls": [],
+          "unbound_operation_count": 35,
+          "binding": "DECLARATIONS_ONLY",
+          "evaluation": "NOT_PROVEN_BY_INVENTORY"
+        },
+        {
+          "case_id": "alias_7000_harmonic_accept",
+          "role": "actual",
+          "circuit_name": "scoring_period_alias",
+          "source_sha256": "883ecabf44978a89fd74a76c549f85fc068f139cabff900570074ef7cec25017",
+          "declared_monomer_ids": [],
+          "declared_calls": [],
+          "unbound_operation_count": 35,
+          "binding": "DECLARATIONS_ONLY",
+          "evaluation": "NOT_PROVEN_BY_INVENTORY"
+        },
+        {
+          "case_id": "violation_alias_7000_strict_if_expected_pass",
+          "role": "actual",
+          "circuit_name": "scoring_period_alias",
+          "source_sha256": "6cf73e0f6c1e1f1bf3ec349a14cec54d6336f2390eb6f51d96a54c5be4a28505",
+          "declared_monomer_ids": [],
+          "declared_calls": [],
+          "unbound_operation_count": 35,
+          "binding": "DECLARATIONS_ONLY",
+          "evaluation": "NOT_PROVEN_BY_INVENTORY"
+        },
+        {
+          "case_id": "boundary_negative_truth",
+          "role": "actual",
+          "circuit_name": "scoring_period_alias",
+          "source_sha256": "685c239d860db157213d8a04c35fd80f94422b205492e5ecdb15da179024a3ac",
+          "declared_monomer_ids": [],
+          "declared_calls": [],
+          "unbound_operation_count": 35,
+          "binding": "DECLARATIONS_ONLY",
+          "evaluation": "NOT_PROVEN_BY_INVENTORY"
+        }
+      ]
+    },
+    "V04": {
+      "status": "ASSEMBLY_NOT_RECORDED",
+      "circuits": [
+        {
+          "case_id": "valid_exact_3500_strict",
+          "role": "actual",
+          "circuit_name": "scoring_period_alias",
+          "source_sha256": "bc26d013398bcc88986568fc21c932b52d0a84ed2118f747dd4cfc39d83a0c36"
+        },
+        {
+          "case_id": "alias_7000_strict_reject",
+          "role": "actual",
+          "circuit_name": "scoring_period_alias",
+          "source_sha256": "6cf73e0f6c1e1f1bf3ec349a14cec54d6336f2390eb6f51d96a54c5be4a28505"
+        },
+        {
+          "case_id": "alias_7000_harmonic_accept",
+          "role": "actual",
+          "circuit_name": "scoring_period_alias",
+          "source_sha256": "883ecabf44978a89fd74a76c549f85fc068f139cabff900570074ef7cec25017"
+        },
+        {
+          "case_id": "violation_alias_7000_strict_if_expected_pass",
+          "role": "actual",
+          "circuit_name": "scoring_period_alias",
+          "source_sha256": "6cf73e0f6c1e1f1bf3ec349a14cec54d6336f2390eb6f51d96a54c5be4a28505"
+        },
+        {
+          "case_id": "boundary_negative_truth",
+          "role": "actual",
+          "circuit_name": "scoring_period_alias",
+          "source_sha256": "685c239d860db157213d8a04c35fd80f94422b205492e5ecdb15da179024a3ac"
+        }
+      ]
+    },
+    "V05": {
+      "status": "NOT_APPLICABLE"
+    }
+  },
+  "source_languages": [
+    {
+      "language": "python",
+      "detected_by": "SOURCE_EXTENSION",
+      "files": 1,
+      "extensions": {
+        ".py": 1
+      },
+      "declared_requirement": {
+        "value": ">=3.11",
+        "manifest": "pyproject.toml",
+        "field": "project.requires-python",
+        "sha256": "2f0137d94959d4a448dc952dc5785a14149d83ed67a29246de6afa26e8b10005"
+      },
+      "runtime_requirement": null,
+      "compiler_requirement": null,
+      "observed_runtime_version": null,
+      "observed_runtime_status": "NOT_OBSERVED"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "seed/python/silent_errors_tess/scoring.py",
+      "sha256": "6b54bca0f8a7e93a3d88329089b9277ec2c34cf1c9ebaa9bf8879bc51fff92ae"
+    }
+  ],
+  "pcd_files": null,
+  "evidence": {
+    "summary": {
+      "total": 5,
+      "pass_count": 4,
+      "reject_count": 1,
+      "inconclusive_count": 0,
+      "not_run_count": 0,
+      "verdict": "REJECT"
+    },
+    "cases": [
+      {
+        "case_id": "valid_exact_3500_strict",
+        "inputs": {
+          "measured": {
+            "type": "i64",
+            "value": "3500"
+          },
+          "truth": {
+            "type": "i64",
+            "value": "3500"
+          },
+          "tau": {
+            "type": "i64",
+            "value": "10000"
+          },
+          "alias_mode": {
+            "type": "i64",
+            "value": "0"
+          }
+        },
+        "expected": {
+          "type": "i64",
+          "value": "1"
+        },
+        "actual": {
+          "outcome": "PASS",
+          "observed": {
+            "type": "i64",
+            "value": "1"
+          },
+          "reason": "expected_result_matches",
+          "pcd_sha256": "bc26d013398bcc88986568fc21c932b52d0a84ed2118f747dd4cfc39d83a0c36",
+          "pcd_ref": "cases/actual-valid_exact_3500_strict.pcd",
+          "pcd_detail": {
+            "circuit_name": "scoring_period_alias",
+            "source": "PC scoring_period_alias {\n  let measured = 3500;\n  let truth = 3500;\n  let tau = 10000;\n  let alias_mode = 0;\n  if (truth <= 0) {\n    OUTPUT 0;\n  } else {\n    if (tau < 0) {\n      OUTPUT 0;\n    } else {\n      let diff = measured - truth;\n      if (diff < 0) {\n        let abs_diff = 0 - diff;\n        if (abs_diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff2 = measured * 2 - truth;\n            if (diff2 < 0) {\n              let abs2 = 0 - diff2;\n              if (abs2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      } else {\n        if (diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff_half = measured - truth * 2;\n            if (diff_half < 0) {\n              let abs_h = 0 - diff_half;\n              if (abs_h * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff_half * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n",
+            "statements": [
+              {
+                "id": "L1",
+                "branch": [],
+                "kind": "LET",
+                "name": "measured",
+                "expression": "3500"
+              },
+              {
+                "id": "L2",
+                "branch": [],
+                "kind": "LET",
+                "name": "truth",
+                "expression": "3500"
+              },
+              {
+                "id": "L3",
+                "branch": [],
+                "kind": "LET",
+                "name": "tau",
+                "expression": "10000"
+              },
+              {
+                "id": "L4",
+                "branch": [],
+                "kind": "LET",
+                "name": "alias_mode",
+                "expression": "0"
+              },
+              {
+                "id": "D1",
+                "branch": [],
+                "kind": "IF",
+                "expression": "truth <= 0"
+              },
+              {
+                "id": "O1",
+                "branch": [
+                  "D1:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D2",
+                "branch": [
+                  "D1:no"
+                ],
+                "kind": "IF",
+                "expression": "tau < 0"
+              },
+              {
+                "id": "O2",
+                "branch": [
+                  "D1:no",
+                  "D2:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L5",
+                "branch": [
+                  "D1:no",
+                  "D2:no"
+                ],
+                "kind": "LET",
+                "name": "diff",
+                "expression": "measured - truth"
+              },
+              {
+                "id": "D3",
+                "branch": [
+                  "D1:no",
+                  "D2:no"
+                ],
+                "kind": "IF",
+                "expression": "diff < 0"
+              },
+              {
+                "id": "L6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes"
+                ],
+                "kind": "LET",
+                "name": "abs_diff",
+                "expression": "0 - diff"
+              },
+              {
+                "id": "D4",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs_diff * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O3",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "D5",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no"
+                ],
+                "kind": "IF",
+                "expression": "alias_mode == 0"
+              },
+              {
+                "id": "O4",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no"
+                ],
+                "kind": "LET",
+                "name": "diff2",
+                "expression": "measured * 2 - truth"
+              },
+              {
+                "id": "D6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no"
+                ],
+                "kind": "IF",
+                "expression": "diff2 < 0"
+              },
+              {
+                "id": "L8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes"
+                ],
+                "kind": "LET",
+                "name": "abs2",
+                "expression": "0 - diff2"
+              },
+              {
+                "id": "D7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs2 * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O5",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes",
+                  "D7:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes",
+                  "D7:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no"
+                ],
+                "kind": "IF",
+                "expression": "diff2 * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no",
+                  "D8:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no",
+                  "D8:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no"
+                ],
+                "kind": "IF",
+                "expression": "diff * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "D10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no"
+                ],
+                "kind": "IF",
+                "expression": "alias_mode == 0"
+              },
+              {
+                "id": "O10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no"
+                ],
+                "kind": "LET",
+                "name": "diff_half",
+                "expression": "measured - truth * 2"
+              },
+              {
+                "id": "D11",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no"
+                ],
+                "kind": "IF",
+                "expression": "diff_half < 0"
+              },
+              {
+                "id": "L10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes"
+                ],
+                "kind": "LET",
+                "name": "abs_h",
+                "expression": "0 - diff_half"
+              },
+              {
+                "id": "D12",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs_h * 1000000 <= tau * truth * 2"
+              },
+              {
+                "id": "O11",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes",
+                  "D12:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O12",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes",
+                  "D12:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D13",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no"
+                ],
+                "kind": "IF",
+                "expression": "diff_half * 1000000 <= tau * truth * 2"
+              },
+              {
+                "id": "O13",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no",
+                  "D13:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O14",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no",
+                  "D13:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              }
+            ],
+            "operations": [
+              {
+                "statement_id": "D1",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D2",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L5",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D3",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L6",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D5",
+                "operation": "I64_COMPARE_EQ",
+                "operator": "==",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L7",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D6",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L8",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D10",
+                "operation": "I64_COMPARE_EQ",
+                "operator": "==",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L9",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D11",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L10",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              }
+            ],
+            "monomer_mapping_status": "not_attested",
+            "trace": {
+              "status": "locally_derived_matches_observed_output",
+              "steps": [
+                {
+                  "id": "L1"
+                },
+                {
+                  "id": "L2"
+                },
+                {
+                  "id": "L3"
+                },
+                {
+                  "id": "L4"
+                },
+                {
+                  "id": "D1",
+                  "branch": false
+                },
+                {
+                  "id": "D2",
+                  "branch": false
+                },
+                {
+                  "id": "L5"
+                },
+                {
+                  "id": "D3",
+                  "branch": false
+                },
+                {
+                  "id": "D9",
+                  "branch": true
+                },
+                {
+                  "id": "O9"
+                }
+              ]
+            }
+          },
+          "logic_assessment": {
+            "status": "conforms_for_this_case",
+            "expected": {
+              "type": "i64",
+              "value": "1"
+            },
+            "observed": {
+              "type": "i64",
+              "value": "1"
+            },
+            "decision": {
+              "id": "D9",
+              "expression": "diff * 1000000 <= tau * truth",
+              "branch": "yes",
+              "source_reference": null,
+              "source_reference_status": "as_declared_in_suite"
+            },
+            "output": {
+              "id": "O9",
+              "expression": "1"
+            },
+            "path_evidence": "local_trace_matches_engine_output_not_a_causal_proof",
+            "root_cause": "not_established"
+          },
+          "request_id": "5ad2d249-b0db-4a8d-a230-e69074d94da9"
+        },
+        "proposal": null
+      },
+      {
+        "case_id": "alias_7000_strict_reject",
+        "inputs": {
+          "measured": {
+            "type": "i64",
+            "value": "7000"
+          },
+          "truth": {
+            "type": "i64",
+            "value": "3500"
+          },
+          "tau": {
+            "type": "i64",
+            "value": "10000"
+          },
+          "alias_mode": {
+            "type": "i64",
+            "value": "0"
+          }
+        },
+        "expected": {
+          "type": "i64",
+          "value": "0"
+        },
+        "actual": {
+          "outcome": "PASS",
+          "observed": {
+            "type": "i64",
+            "value": "0"
+          },
+          "reason": "expected_result_matches",
+          "pcd_sha256": "6cf73e0f6c1e1f1bf3ec349a14cec54d6336f2390eb6f51d96a54c5be4a28505",
+          "pcd_ref": "cases/actual-alias_7000_strict_reject.pcd",
+          "pcd_detail": {
+            "circuit_name": "scoring_period_alias",
+            "source": "PC scoring_period_alias {\n  let measured = 7000;\n  let truth = 3500;\n  let tau = 10000;\n  let alias_mode = 0;\n  if (truth <= 0) {\n    OUTPUT 0;\n  } else {\n    if (tau < 0) {\n      OUTPUT 0;\n    } else {\n      let diff = measured - truth;\n      if (diff < 0) {\n        let abs_diff = 0 - diff;\n        if (abs_diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff2 = measured * 2 - truth;\n            if (diff2 < 0) {\n              let abs2 = 0 - diff2;\n              if (abs2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      } else {\n        if (diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff_half = measured - truth * 2;\n            if (diff_half < 0) {\n              let abs_h = 0 - diff_half;\n              if (abs_h * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff_half * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n",
+            "statements": [
+              {
+                "id": "L1",
+                "branch": [],
+                "kind": "LET",
+                "name": "measured",
+                "expression": "7000"
+              },
+              {
+                "id": "L2",
+                "branch": [],
+                "kind": "LET",
+                "name": "truth",
+                "expression": "3500"
+              },
+              {
+                "id": "L3",
+                "branch": [],
+                "kind": "LET",
+                "name": "tau",
+                "expression": "10000"
+              },
+              {
+                "id": "L4",
+                "branch": [],
+                "kind": "LET",
+                "name": "alias_mode",
+                "expression": "0"
+              },
+              {
+                "id": "D1",
+                "branch": [],
+                "kind": "IF",
+                "expression": "truth <= 0"
+              },
+              {
+                "id": "O1",
+                "branch": [
+                  "D1:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D2",
+                "branch": [
+                  "D1:no"
+                ],
+                "kind": "IF",
+                "expression": "tau < 0"
+              },
+              {
+                "id": "O2",
+                "branch": [
+                  "D1:no",
+                  "D2:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L5",
+                "branch": [
+                  "D1:no",
+                  "D2:no"
+                ],
+                "kind": "LET",
+                "name": "diff",
+                "expression": "measured - truth"
+              },
+              {
+                "id": "D3",
+                "branch": [
+                  "D1:no",
+                  "D2:no"
+                ],
+                "kind": "IF",
+                "expression": "diff < 0"
+              },
+              {
+                "id": "L6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes"
+                ],
+                "kind": "LET",
+                "name": "abs_diff",
+                "expression": "0 - diff"
+              },
+              {
+                "id": "D4",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs_diff * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O3",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "D5",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no"
+                ],
+                "kind": "IF",
+                "expression": "alias_mode == 0"
+              },
+              {
+                "id": "O4",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no"
+                ],
+                "kind": "LET",
+                "name": "diff2",
+                "expression": "measured * 2 - truth"
+              },
+              {
+                "id": "D6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no"
+                ],
+                "kind": "IF",
+                "expression": "diff2 < 0"
+              },
+              {
+                "id": "L8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes"
+                ],
+                "kind": "LET",
+                "name": "abs2",
+                "expression": "0 - diff2"
+              },
+              {
+                "id": "D7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs2 * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O5",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes",
+                  "D7:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes",
+                  "D7:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no"
+                ],
+                "kind": "IF",
+                "expression": "diff2 * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no",
+                  "D8:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no",
+                  "D8:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no"
+                ],
+                "kind": "IF",
+                "expression": "diff * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "D10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no"
+                ],
+                "kind": "IF",
+                "expression": "alias_mode == 0"
+              },
+              {
+                "id": "O10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no"
+                ],
+                "kind": "LET",
+                "name": "diff_half",
+                "expression": "measured - truth * 2"
+              },
+              {
+                "id": "D11",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no"
+                ],
+                "kind": "IF",
+                "expression": "diff_half < 0"
+              },
+              {
+                "id": "L10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes"
+                ],
+                "kind": "LET",
+                "name": "abs_h",
+                "expression": "0 - diff_half"
+              },
+              {
+                "id": "D12",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs_h * 1000000 <= tau * truth * 2"
+              },
+              {
+                "id": "O11",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes",
+                  "D12:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O12",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes",
+                  "D12:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D13",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no"
+                ],
+                "kind": "IF",
+                "expression": "diff_half * 1000000 <= tau * truth * 2"
+              },
+              {
+                "id": "O13",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no",
+                  "D13:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O14",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no",
+                  "D13:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              }
+            ],
+            "operations": [
+              {
+                "statement_id": "D1",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D2",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L5",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D3",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L6",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D5",
+                "operation": "I64_COMPARE_EQ",
+                "operator": "==",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L7",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D6",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L8",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D10",
+                "operation": "I64_COMPARE_EQ",
+                "operator": "==",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L9",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D11",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L10",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              }
+            ],
+            "monomer_mapping_status": "not_attested",
+            "trace": {
+              "status": "locally_derived_matches_observed_output",
+              "steps": [
+                {
+                  "id": "L1"
+                },
+                {
+                  "id": "L2"
+                },
+                {
+                  "id": "L3"
+                },
+                {
+                  "id": "L4"
+                },
+                {
+                  "id": "D1",
+                  "branch": false
+                },
+                {
+                  "id": "D2",
+                  "branch": false
+                },
+                {
+                  "id": "L5"
+                },
+                {
+                  "id": "D3",
+                  "branch": false
+                },
+                {
+                  "id": "D9",
+                  "branch": false
+                },
+                {
+                  "id": "D10",
+                  "branch": true
+                },
+                {
+                  "id": "O10"
+                }
+              ]
+            }
+          },
+          "logic_assessment": {
+            "status": "conforms_for_this_case",
+            "expected": {
+              "type": "i64",
+              "value": "0"
+            },
+            "observed": {
+              "type": "i64",
+              "value": "0"
+            },
+            "decision": {
+              "id": "D10",
+              "expression": "alias_mode == 0",
+              "branch": "yes",
+              "source_reference": "seed/python/silent_errors_tess/scoring.py:170",
+              "source_reference_status": "as_declared_in_suite"
+            },
+            "output": {
+              "id": "O10",
+              "expression": "0"
+            },
+            "path_evidence": "local_trace_matches_engine_output_not_a_causal_proof",
+            "root_cause": "not_established"
+          },
+          "request_id": "eb39511e-53b5-4e94-9fb6-fe84fd9721fa"
+        },
+        "proposal": null
+      },
+      {
+        "case_id": "alias_7000_harmonic_accept",
+        "inputs": {
+          "measured": {
+            "type": "i64",
+            "value": "7000"
+          },
+          "truth": {
+            "type": "i64",
+            "value": "3500"
+          },
+          "tau": {
+            "type": "i64",
+            "value": "10000"
+          },
+          "alias_mode": {
+            "type": "i64",
+            "value": "1"
+          }
+        },
+        "expected": {
+          "type": "i64",
+          "value": "1"
+        },
+        "actual": {
+          "outcome": "PASS",
+          "observed": {
+            "type": "i64",
+            "value": "1"
+          },
+          "reason": "expected_result_matches",
+          "pcd_sha256": "883ecabf44978a89fd74a76c549f85fc068f139cabff900570074ef7cec25017",
+          "pcd_ref": "cases/actual-alias_7000_harmonic_accept.pcd",
+          "pcd_detail": {
+            "circuit_name": "scoring_period_alias",
+            "source": "PC scoring_period_alias {\n  let measured = 7000;\n  let truth = 3500;\n  let tau = 10000;\n  let alias_mode = 1;\n  if (truth <= 0) {\n    OUTPUT 0;\n  } else {\n    if (tau < 0) {\n      OUTPUT 0;\n    } else {\n      let diff = measured - truth;\n      if (diff < 0) {\n        let abs_diff = 0 - diff;\n        if (abs_diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff2 = measured * 2 - truth;\n            if (diff2 < 0) {\n              let abs2 = 0 - diff2;\n              if (abs2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      } else {\n        if (diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff_half = measured - truth * 2;\n            if (diff_half < 0) {\n              let abs_h = 0 - diff_half;\n              if (abs_h * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff_half * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n",
+            "statements": [
+              {
+                "id": "L1",
+                "branch": [],
+                "kind": "LET",
+                "name": "measured",
+                "expression": "7000"
+              },
+              {
+                "id": "L2",
+                "branch": [],
+                "kind": "LET",
+                "name": "truth",
+                "expression": "3500"
+              },
+              {
+                "id": "L3",
+                "branch": [],
+                "kind": "LET",
+                "name": "tau",
+                "expression": "10000"
+              },
+              {
+                "id": "L4",
+                "branch": [],
+                "kind": "LET",
+                "name": "alias_mode",
+                "expression": "1"
+              },
+              {
+                "id": "D1",
+                "branch": [],
+                "kind": "IF",
+                "expression": "truth <= 0"
+              },
+              {
+                "id": "O1",
+                "branch": [
+                  "D1:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D2",
+                "branch": [
+                  "D1:no"
+                ],
+                "kind": "IF",
+                "expression": "tau < 0"
+              },
+              {
+                "id": "O2",
+                "branch": [
+                  "D1:no",
+                  "D2:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L5",
+                "branch": [
+                  "D1:no",
+                  "D2:no"
+                ],
+                "kind": "LET",
+                "name": "diff",
+                "expression": "measured - truth"
+              },
+              {
+                "id": "D3",
+                "branch": [
+                  "D1:no",
+                  "D2:no"
+                ],
+                "kind": "IF",
+                "expression": "diff < 0"
+              },
+              {
+                "id": "L6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes"
+                ],
+                "kind": "LET",
+                "name": "abs_diff",
+                "expression": "0 - diff"
+              },
+              {
+                "id": "D4",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs_diff * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O3",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "D5",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no"
+                ],
+                "kind": "IF",
+                "expression": "alias_mode == 0"
+              },
+              {
+                "id": "O4",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no"
+                ],
+                "kind": "LET",
+                "name": "diff2",
+                "expression": "measured * 2 - truth"
+              },
+              {
+                "id": "D6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no"
+                ],
+                "kind": "IF",
+                "expression": "diff2 < 0"
+              },
+              {
+                "id": "L8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes"
+                ],
+                "kind": "LET",
+                "name": "abs2",
+                "expression": "0 - diff2"
+              },
+              {
+                "id": "D7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs2 * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O5",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes",
+                  "D7:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes",
+                  "D7:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no"
+                ],
+                "kind": "IF",
+                "expression": "diff2 * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no",
+                  "D8:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no",
+                  "D8:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no"
+                ],
+                "kind": "IF",
+                "expression": "diff * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "D10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no"
+                ],
+                "kind": "IF",
+                "expression": "alias_mode == 0"
+              },
+              {
+                "id": "O10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no"
+                ],
+                "kind": "LET",
+                "name": "diff_half",
+                "expression": "measured - truth * 2"
+              },
+              {
+                "id": "D11",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no"
+                ],
+                "kind": "IF",
+                "expression": "diff_half < 0"
+              },
+              {
+                "id": "L10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes"
+                ],
+                "kind": "LET",
+                "name": "abs_h",
+                "expression": "0 - diff_half"
+              },
+              {
+                "id": "D12",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs_h * 1000000 <= tau * truth * 2"
+              },
+              {
+                "id": "O11",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes",
+                  "D12:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O12",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes",
+                  "D12:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D13",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no"
+                ],
+                "kind": "IF",
+                "expression": "diff_half * 1000000 <= tau * truth * 2"
+              },
+              {
+                "id": "O13",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no",
+                  "D13:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O14",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no",
+                  "D13:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              }
+            ],
+            "operations": [
+              {
+                "statement_id": "D1",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D2",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L5",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D3",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L6",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D5",
+                "operation": "I64_COMPARE_EQ",
+                "operator": "==",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L7",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D6",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L8",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D10",
+                "operation": "I64_COMPARE_EQ",
+                "operator": "==",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L9",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D11",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L10",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              }
+            ],
+            "monomer_mapping_status": "not_attested",
+            "trace": {
+              "status": "locally_derived_matches_observed_output",
+              "steps": [
+                {
+                  "id": "L1"
+                },
+                {
+                  "id": "L2"
+                },
+                {
+                  "id": "L3"
+                },
+                {
+                  "id": "L4"
+                },
+                {
+                  "id": "D1",
+                  "branch": false
+                },
+                {
+                  "id": "D2",
+                  "branch": false
+                },
+                {
+                  "id": "L5"
+                },
+                {
+                  "id": "D3",
+                  "branch": false
+                },
+                {
+                  "id": "D9",
+                  "branch": false
+                },
+                {
+                  "id": "D10",
+                  "branch": false
+                },
+                {
+                  "id": "L9"
+                },
+                {
+                  "id": "D11",
+                  "branch": false
+                },
+                {
+                  "id": "D13",
+                  "branch": true
+                },
+                {
+                  "id": "O13"
+                }
+              ]
+            }
+          },
+          "logic_assessment": {
+            "status": "conforms_for_this_case",
+            "expected": {
+              "type": "i64",
+              "value": "1"
+            },
+            "observed": {
+              "type": "i64",
+              "value": "1"
+            },
+            "decision": {
+              "id": "D13",
+              "expression": "diff_half * 1000000 <= tau * truth * 2",
+              "branch": "yes",
+              "source_reference": null,
+              "source_reference_status": "as_declared_in_suite"
+            },
+            "output": {
+              "id": "O13",
+              "expression": "1"
+            },
+            "path_evidence": "local_trace_matches_engine_output_not_a_causal_proof",
+            "root_cause": "not_established"
+          },
+          "request_id": "a6a8d2a4-ebeb-462f-8802-375ff763c6ea"
+        },
+        "proposal": null
+      },
+      {
+        "case_id": "violation_alias_7000_strict_if_expected_pass",
+        "inputs": {
+          "measured": {
+            "type": "i64",
+            "value": "7000"
+          },
+          "truth": {
+            "type": "i64",
+            "value": "3500"
+          },
+          "tau": {
+            "type": "i64",
+            "value": "10000"
+          },
+          "alias_mode": {
+            "type": "i64",
+            "value": "0"
+          }
+        },
+        "expected": {
+          "type": "i64",
+          "value": "1"
+        },
+        "actual": {
+          "outcome": "REJECT",
+          "observed": {
+            "type": "i64",
+            "value": "0"
+          },
+          "reason": "expected_result_differs",
+          "pcd_sha256": "6cf73e0f6c1e1f1bf3ec349a14cec54d6336f2390eb6f51d96a54c5be4a28505",
+          "pcd_ref": "cases/actual-violation_alias_7000_strict_if_expected_pass.pcd",
+          "pcd_detail": {
+            "circuit_name": "scoring_period_alias",
+            "source": "PC scoring_period_alias {\n  let measured = 7000;\n  let truth = 3500;\n  let tau = 10000;\n  let alias_mode = 0;\n  if (truth <= 0) {\n    OUTPUT 0;\n  } else {\n    if (tau < 0) {\n      OUTPUT 0;\n    } else {\n      let diff = measured - truth;\n      if (diff < 0) {\n        let abs_diff = 0 - diff;\n        if (abs_diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff2 = measured * 2 - truth;\n            if (diff2 < 0) {\n              let abs2 = 0 - diff2;\n              if (abs2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      } else {\n        if (diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff_half = measured - truth * 2;\n            if (diff_half < 0) {\n              let abs_h = 0 - diff_half;\n              if (abs_h * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff_half * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n",
+            "statements": [
+              {
+                "id": "L1",
+                "branch": [],
+                "kind": "LET",
+                "name": "measured",
+                "expression": "7000"
+              },
+              {
+                "id": "L2",
+                "branch": [],
+                "kind": "LET",
+                "name": "truth",
+                "expression": "3500"
+              },
+              {
+                "id": "L3",
+                "branch": [],
+                "kind": "LET",
+                "name": "tau",
+                "expression": "10000"
+              },
+              {
+                "id": "L4",
+                "branch": [],
+                "kind": "LET",
+                "name": "alias_mode",
+                "expression": "0"
+              },
+              {
+                "id": "D1",
+                "branch": [],
+                "kind": "IF",
+                "expression": "truth <= 0"
+              },
+              {
+                "id": "O1",
+                "branch": [
+                  "D1:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D2",
+                "branch": [
+                  "D1:no"
+                ],
+                "kind": "IF",
+                "expression": "tau < 0"
+              },
+              {
+                "id": "O2",
+                "branch": [
+                  "D1:no",
+                  "D2:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L5",
+                "branch": [
+                  "D1:no",
+                  "D2:no"
+                ],
+                "kind": "LET",
+                "name": "diff",
+                "expression": "measured - truth"
+              },
+              {
+                "id": "D3",
+                "branch": [
+                  "D1:no",
+                  "D2:no"
+                ],
+                "kind": "IF",
+                "expression": "diff < 0"
+              },
+              {
+                "id": "L6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes"
+                ],
+                "kind": "LET",
+                "name": "abs_diff",
+                "expression": "0 - diff"
+              },
+              {
+                "id": "D4",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs_diff * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O3",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "D5",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no"
+                ],
+                "kind": "IF",
+                "expression": "alias_mode == 0"
+              },
+              {
+                "id": "O4",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no"
+                ],
+                "kind": "LET",
+                "name": "diff2",
+                "expression": "measured * 2 - truth"
+              },
+              {
+                "id": "D6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no"
+                ],
+                "kind": "IF",
+                "expression": "diff2 < 0"
+              },
+              {
+                "id": "L8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes"
+                ],
+                "kind": "LET",
+                "name": "abs2",
+                "expression": "0 - diff2"
+              },
+              {
+                "id": "D7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs2 * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O5",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes",
+                  "D7:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes",
+                  "D7:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no"
+                ],
+                "kind": "IF",
+                "expression": "diff2 * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no",
+                  "D8:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no",
+                  "D8:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no"
+                ],
+                "kind": "IF",
+                "expression": "diff * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "D10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no"
+                ],
+                "kind": "IF",
+                "expression": "alias_mode == 0"
+              },
+              {
+                "id": "O10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no"
+                ],
+                "kind": "LET",
+                "name": "diff_half",
+                "expression": "measured - truth * 2"
+              },
+              {
+                "id": "D11",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no"
+                ],
+                "kind": "IF",
+                "expression": "diff_half < 0"
+              },
+              {
+                "id": "L10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes"
+                ],
+                "kind": "LET",
+                "name": "abs_h",
+                "expression": "0 - diff_half"
+              },
+              {
+                "id": "D12",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs_h * 1000000 <= tau * truth * 2"
+              },
+              {
+                "id": "O11",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes",
+                  "D12:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O12",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes",
+                  "D12:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D13",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no"
+                ],
+                "kind": "IF",
+                "expression": "diff_half * 1000000 <= tau * truth * 2"
+              },
+              {
+                "id": "O13",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no",
+                  "D13:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O14",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no",
+                  "D13:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              }
+            ],
+            "operations": [
+              {
+                "statement_id": "D1",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D2",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L5",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D3",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L6",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D5",
+                "operation": "I64_COMPARE_EQ",
+                "operator": "==",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L7",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D6",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L8",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D10",
+                "operation": "I64_COMPARE_EQ",
+                "operator": "==",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L9",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D11",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L10",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              }
+            ],
+            "monomer_mapping_status": "not_attested",
+            "trace": {
+              "status": "locally_derived_matches_observed_output",
+              "steps": [
+                {
+                  "id": "L1"
+                },
+                {
+                  "id": "L2"
+                },
+                {
+                  "id": "L3"
+                },
+                {
+                  "id": "L4"
+                },
+                {
+                  "id": "D1",
+                  "branch": false
+                },
+                {
+                  "id": "D2",
+                  "branch": false
+                },
+                {
+                  "id": "L5"
+                },
+                {
+                  "id": "D3",
+                  "branch": false
+                },
+                {
+                  "id": "D9",
+                  "branch": false
+                },
+                {
+                  "id": "D10",
+                  "branch": true
+                },
+                {
+                  "id": "O10"
+                }
+              ]
+            }
+          },
+          "logic_assessment": {
+            "status": "violates_expectation_for_this_case",
+            "expected": {
+              "type": "i64",
+              "value": "1"
+            },
+            "observed": {
+              "type": "i64",
+              "value": "0"
+            },
+            "decision": {
+              "id": "D10",
+              "expression": "alias_mode == 0",
+              "branch": "yes",
+              "source_reference": "seed/python/silent_errors_tess/scoring.py:170",
+              "source_reference_status": "as_declared_in_suite"
+            },
+            "output": {
+              "id": "O10",
+              "expression": "0"
+            },
+            "path_evidence": "local_trace_matches_engine_output_not_a_causal_proof",
+            "root_cause": "not_established"
+          },
+          "request_id": "018b1af5-8af4-4b0e-99dd-b5e884f46f7a"
+        },
+        "proposal": null
+      },
+      {
+        "case_id": "boundary_negative_truth",
+        "inputs": {
+          "measured": {
+            "type": "i64",
+            "value": "3500"
+          },
+          "truth": {
+            "type": "i64",
+            "value": "-255"
+          },
+          "tau": {
+            "type": "i64",
+            "value": "10000"
+          },
+          "alias_mode": {
+            "type": "i64",
+            "value": "0"
+          }
+        },
+        "expected": {
+          "type": "i64",
+          "value": "0"
+        },
+        "actual": {
+          "outcome": "PASS",
+          "observed": {
+            "type": "i64",
+            "value": "0"
+          },
+          "reason": "expected_result_matches",
+          "pcd_sha256": "685c239d860db157213d8a04c35fd80f94422b205492e5ecdb15da179024a3ac",
+          "pcd_ref": "cases/actual-boundary_negative_truth.pcd",
+          "pcd_detail": {
+            "circuit_name": "scoring_period_alias",
+            "source": "PC scoring_period_alias {\n  let measured = 3500;\n  let truth = -255;\n  let tau = 10000;\n  let alias_mode = 0;\n  if (truth <= 0) {\n    OUTPUT 0;\n  } else {\n    if (tau < 0) {\n      OUTPUT 0;\n    } else {\n      let diff = measured - truth;\n      if (diff < 0) {\n        let abs_diff = 0 - diff;\n        if (abs_diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff2 = measured * 2 - truth;\n            if (diff2 < 0) {\n              let abs2 = 0 - diff2;\n              if (abs2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff2 * 1000000 <= tau * truth) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      } else {\n        if (diff * 1000000 <= tau * truth) {\n          OUTPUT 1;\n        } else {\n          if (alias_mode == 0) {\n            OUTPUT 0;\n          } else {\n            let diff_half = measured - truth * 2;\n            if (diff_half < 0) {\n              let abs_h = 0 - diff_half;\n              if (abs_h * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            } else {\n              if (diff_half * 1000000 <= tau * truth * 2) {\n                OUTPUT 1;\n              } else {\n                OUTPUT 0;\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n",
+            "statements": [
+              {
+                "id": "L1",
+                "branch": [],
+                "kind": "LET",
+                "name": "measured",
+                "expression": "3500"
+              },
+              {
+                "id": "L2",
+                "branch": [],
+                "kind": "LET",
+                "name": "truth",
+                "expression": "- 255"
+              },
+              {
+                "id": "L3",
+                "branch": [],
+                "kind": "LET",
+                "name": "tau",
+                "expression": "10000"
+              },
+              {
+                "id": "L4",
+                "branch": [],
+                "kind": "LET",
+                "name": "alias_mode",
+                "expression": "0"
+              },
+              {
+                "id": "D1",
+                "branch": [],
+                "kind": "IF",
+                "expression": "truth <= 0"
+              },
+              {
+                "id": "O1",
+                "branch": [
+                  "D1:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D2",
+                "branch": [
+                  "D1:no"
+                ],
+                "kind": "IF",
+                "expression": "tau < 0"
+              },
+              {
+                "id": "O2",
+                "branch": [
+                  "D1:no",
+                  "D2:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L5",
+                "branch": [
+                  "D1:no",
+                  "D2:no"
+                ],
+                "kind": "LET",
+                "name": "diff",
+                "expression": "measured - truth"
+              },
+              {
+                "id": "D3",
+                "branch": [
+                  "D1:no",
+                  "D2:no"
+                ],
+                "kind": "IF",
+                "expression": "diff < 0"
+              },
+              {
+                "id": "L6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes"
+                ],
+                "kind": "LET",
+                "name": "abs_diff",
+                "expression": "0 - diff"
+              },
+              {
+                "id": "D4",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs_diff * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O3",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "D5",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no"
+                ],
+                "kind": "IF",
+                "expression": "alias_mode == 0"
+              },
+              {
+                "id": "O4",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no"
+                ],
+                "kind": "LET",
+                "name": "diff2",
+                "expression": "measured * 2 - truth"
+              },
+              {
+                "id": "D6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no"
+                ],
+                "kind": "IF",
+                "expression": "diff2 < 0"
+              },
+              {
+                "id": "L8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes"
+                ],
+                "kind": "LET",
+                "name": "abs2",
+                "expression": "0 - diff2"
+              },
+              {
+                "id": "D7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs2 * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O5",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes",
+                  "D7:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O6",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:yes",
+                  "D7:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no"
+                ],
+                "kind": "IF",
+                "expression": "diff2 * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O7",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no",
+                  "D8:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O8",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:yes",
+                  "D4:no",
+                  "D5:no",
+                  "D6:no",
+                  "D8:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no"
+                ],
+                "kind": "IF",
+                "expression": "diff * 1000000 <= tau * truth"
+              },
+              {
+                "id": "O9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "D10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no"
+                ],
+                "kind": "IF",
+                "expression": "alias_mode == 0"
+              },
+              {
+                "id": "O10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "L9",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no"
+                ],
+                "kind": "LET",
+                "name": "diff_half",
+                "expression": "measured - truth * 2"
+              },
+              {
+                "id": "D11",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no"
+                ],
+                "kind": "IF",
+                "expression": "diff_half < 0"
+              },
+              {
+                "id": "L10",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes"
+                ],
+                "kind": "LET",
+                "name": "abs_h",
+                "expression": "0 - diff_half"
+              },
+              {
+                "id": "D12",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes"
+                ],
+                "kind": "IF",
+                "expression": "abs_h * 1000000 <= tau * truth * 2"
+              },
+              {
+                "id": "O11",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes",
+                  "D12:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O12",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:yes",
+                  "D12:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              },
+              {
+                "id": "D13",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no"
+                ],
+                "kind": "IF",
+                "expression": "diff_half * 1000000 <= tau * truth * 2"
+              },
+              {
+                "id": "O13",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no",
+                  "D13:yes"
+                ],
+                "kind": "OUTPUT",
+                "expression": "1"
+              },
+              {
+                "id": "O14",
+                "branch": [
+                  "D1:no",
+                  "D2:no",
+                  "D3:no",
+                  "D9:no",
+                  "D10:no",
+                  "D11:no",
+                  "D13:no"
+                ],
+                "kind": "OUTPUT",
+                "expression": "0"
+              }
+            ],
+            "operations": [
+              {
+                "statement_id": "D1",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D2",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L5",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D3",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L6",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D4",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D5",
+                "operation": "I64_COMPARE_EQ",
+                "operator": "==",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L7",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D6",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L8",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D7",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D8",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D10",
+                "operation": "I64_COMPARE_EQ",
+                "operator": "==",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L9",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L9",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D11",
+                "operation": "I64_COMPARE_LT",
+                "operator": "<",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "L10",
+                "operation": "I64_SUB",
+                "operator": "-",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D12",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_COMPARE_LE",
+                "operator": "<=",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              },
+              {
+                "statement_id": "D13",
+                "operation": "I64_MUL",
+                "operator": "*",
+                "type": "symbolic_primitive",
+                "monomer": null,
+                "mapping_status": "not_attested"
+              }
+            ],
+            "monomer_mapping_status": "not_attested",
+            "trace": {
+              "status": "locally_derived_matches_observed_output",
+              "steps": [
+                {
+                  "id": "L1"
+                },
+                {
+                  "id": "L2"
+                },
+                {
+                  "id": "L3"
+                },
+                {
+                  "id": "L4"
+                },
+                {
+                  "id": "D1",
+                  "branch": true
+                },
+                {
+                  "id": "O1"
+                }
+              ]
+            }
+          },
+          "logic_assessment": {
+            "status": "conforms_for_this_case",
+            "expected": {
+              "type": "i64",
+              "value": "0"
+            },
+            "observed": {
+              "type": "i64",
+              "value": "0"
+            },
+            "decision": {
+              "id": "D1",
+              "expression": "truth <= 0",
+              "branch": "yes",
+              "source_reference": "seed/python/silent_errors_tess/scoring.py:144",
+              "source_reference_status": "as_declared_in_suite"
+            },
+            "output": {
+              "id": "O1",
+              "expression": "0"
+            },
+            "path_evidence": "local_trace_matches_engine_output_not_a_causal_proof",
+            "root_cause": "not_established"
+          },
+          "request_id": "65e182ef-2246-4f96-b26e-aa33217f9325"
+        },
+        "proposal": null
+      }
+    ],
+    "findings": [
+      {
+        "finding_id": "FIND-01",
+        "category": "logic",
+        "classification": "LOGIC_VIOLATION",
+        "severity": "error",
+        "title": "Strict alias mode rejects 2x harmonic period (7.0 days for 3.5-day transit)",
+        "source": {
+          "line_ref": "seed/python/silent_errors_tess/scoring.py:170"
+        },
+        "rule_id": "RULE-PERIOD-ALIAS-01",
+        "case_ids": [
+          "violation_alias_7000_strict_if_expected_pass"
+        ],
+        "impact": "Under alias_mode='strict', a candidate returning 7.0 days for a 3.5-day transit is classified as a silent error (0). Under alias_mode='harmonic_set', it is recognized as a 2x harmonic alias (1).",
+        "proposed_change": "None in seed; frozen seed preserves exact Python behavior."
+      }
+    ]
+  },
+  "document_control": {
+    "approval": "NOT_RECORDED",
+    "signature_scope": "NONE"
+  },
+  "revision_history": {
+    "profile": "brik64.signed-source-revision-chain",
+    "status": "NO_VERIFIED_HISTORY_SUPPLIED",
+    "entries": []
+  },
+  "requirements": [
+    {
+      "group": "MANDATORY_PROJECT",
+      "status": "NOT_RECORDED"
+    },
+    {
+      "group": "REGULATORY_APPLICABILITY",
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "group": "OPTIONAL_FRAMEWORK",
+      "status": "NOT_RECORDED"
+    }
+  ],
+  "report_integrity": {
+    "version": 2,
+    "content_file": "blueprint-content.json",
+    "content_sha256": "b93c9e695a5f1e269694bb2beb8578f4e596c0d720eec43750d1fa0b43699a54",
+    "content_signature": "blueprint-content.ed25519",
+    "manifest": "SHA256SUMS",
+    "signature": "SHA256SUMS.ed25519",
+    "public_key": "signer-public.pem",
+    "public_key_spki_sha256": "4dbce7e1cec23febf52696ddb42283f5d1c7d4491128c258875b95c51e5333a9",
+    "algorithm": "Ed25519",
+    "key_scope": "EPHEMERAL_PACKAGE",
+    "identity_attestation": "NONE"
+  }
+}

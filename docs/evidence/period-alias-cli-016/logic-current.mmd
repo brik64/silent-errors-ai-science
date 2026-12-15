@@ -1,0 +1,97 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#ffffff","primaryTextColor":"#102f5e","primaryBorderColor":"#244c83","lineColor":"#244c83"}}}%%
+flowchart TD
+  S(["scoring_period_alias"])
+  S --> L1
+  L1["LET measured = measured · PASS: valid_exact_3500_strict, alias_7000_strict_reject, alias_7000_harmonic_accept, boundary_negative_truth"]
+  L1 --> L2
+  L2["LET truth = truth · PASS: valid_exact_3500_strict, alias_7000_strict_reject, alias_7000_harmonic_accept, boundary_negative_truth"]
+  L2 --> L3
+  L3["LET tau = tau · PASS: valid_exact_3500_strict, alias_7000_strict_reject, alias_7000_harmonic_accept, boundary_negative_truth"]
+  L3 --> L4
+  L4["LET alias_mode = alias_mode · PASS: valid_exact_3500_strict, alias_7000_strict_reject, alias_7000_harmonic_accept, boundary_negative_truth"]
+  L4 --> D1
+  D1{"truth ≤ 0? · seed/python/silent_errors_tess/scoring.py:144 · PASS: valid_exact_3500_strict, alias_7000_strict_reject, alias_7000_harmonic_accept, boundary_negative_truth"}
+  D1 -->|Yes| O1
+  O1["Result: 0 · reject · PASS: boundary_negative_truth"]
+  D1 -->|No| D2
+  D2{"tau #lt; 0? · PASS: valid_exact_3500_strict, alias_7000_strict_reject, alias_7000_harmonic_accept"}
+  D2 -->|Yes| O2
+  O2["Result: 0 · reject"]
+  D2 -->|No| L5
+  L5["LET diff = measured - truth · PASS: valid_exact_3500_strict, alias_7000_strict_reject, alias_7000_harmonic_accept"]
+  L5 --> D3
+  D3{"diff #lt; 0? · PASS: valid_exact_3500_strict, alias_7000_strict_reject, alias_7000_harmonic_accept"}
+  D3 -->|Yes| L6
+  L6["LET abs_diff = 0 - diff"]
+  L6 --> D4
+  D4{"abs_diff * 1000000 ≤ tau * truth?"}
+  D4 -->|Yes| O3
+  O3["Result: 1 · pass"]
+  D4 -->|No| D5
+  D5{"alias_mode = 0? · seed/python/silent_errors_tess/scoring.py:170"}
+  D5 -->|Yes| O4
+  O4["Result: 0 · reject"]
+  D5 -->|No| L7
+  L7["LET diff2 = measured * 2 - truth"]
+  L7 --> D6
+  D6{"diff2 #lt; 0?"}
+  D6 -->|Yes| L8
+  L8["LET abs2 = 0 - diff2"]
+  L8 --> D7
+  D7{"abs2 * 1000000 ≤ tau * truth?"}
+  D7 -->|Yes| O5
+  O5["Result: 1 · pass"]
+  D7 -->|No| O6
+  O6["Result: 0 · reject"]
+  D6 -->|No| D8
+  D8{"diff2 * 1000000 ≤ tau * truth?"}
+  D8 -->|Yes| O7
+  O7["Result: 1 · pass"]
+  D8 -->|No| O8
+  O8["Result: 0 · reject"]
+  D3 -->|No| D9
+  D9{"diff * 1000000 ≤ tau * truth? · PASS: valid_exact_3500_strict, alias_7000_strict_reject, alias_7000_harmonic_accept"}
+  D9 -->|Yes| O9
+  O9["Result: 1 · pass · PASS: valid_exact_3500_strict"]
+  D9 -->|No| D10
+  D10{"alias_mode = 0? · seed/python/silent_errors_tess/scoring.py:170 · FAILS: violation_alias_7000_strict_if_expected_pass · PASS: alias_7000_strict_reject, alias_7000_harmonic_accept"}
+  D10 -->|Yes| O10
+  O10["Result: 0 · reject · FAILS: violation_alias_7000_strict_if_expected_pass · PASS: alias_7000_strict_reject"]
+  D10 -->|No| L9
+  L9["LET diff_half = measured - truth * 2 · PASS: alias_7000_harmonic_accept"]
+  L9 --> D11
+  D11{"diff_half #lt; 0? · PASS: alias_7000_harmonic_accept"}
+  D11 -->|Yes| L10
+  L10["LET abs_h = 0 - diff_half"]
+  L10 --> D12
+  D12{"abs_h * 1000000 ≤ tau * truth * 2?"}
+  D12 -->|Yes| O11
+  O11["Result: 1 · pass"]
+  D12 -->|No| O12
+  O12["Result: 0 · reject"]
+  D11 -->|No| D13
+  D13{"diff_half * 1000000 ≤ tau * truth * 2? · PASS: alias_7000_harmonic_accept"}
+  D13 -->|Yes| O13
+  O13["Result: 1 · pass · PASS: alias_7000_harmonic_accept"]
+  D13 -->|No| O14
+  O14["Result: 0 · reject"]
+  classDef failed fill:#fee4e2,stroke:#b42318,color:#7a271a,stroke-width:3px
+  classDef amber fill:#fef0c7,stroke:#b54708,color:#7a2e0e,stroke-width:2px
+  classDef green fill:#d1fadf,stroke:#039855,color:#054f31,stroke-width:2px
+  class L1 green
+  class L2 green
+  class L3 green
+  class L4 green
+  class D1 green
+  class O1 green
+  class D2 green
+  class L5 green
+  class D3 green
+  class D9 green
+  class O9 green
+  class D10 failed
+  class O10 failed
+  class L9 green
+  class D11 green
+  class D13 green
+  class O13 green
