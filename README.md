@@ -160,9 +160,22 @@ In this bounded laboratory comparison, the BRIK64 CLI research benchmark matched
 
 The two-track study can be informative even if neither track wins. Discovery is not a release requirement. For the public workflow, see the [pinned TESS inputs](docs/TESS-LIVE-AUDIT.md) and [contributor guide](CONTRIBUTING.md). The released CLI checks bounded PCD cases; it cannot regenerate the lab results from FITS.
 
-## Audit with BRIK64 CLI v0.1.5
+## Reproduce the period decision
 
-`Audit my project with brik64.tech` starts the [public validate-first workflow](https://brik64.tech/agents/audit.md) with the [signed CLI](https://github.com/brik64/brik64/releases/tag/v0.1.5). For real observations and separate results for the Python and PCD tracks, start with [the pinned TESS inputs and scope](docs/TESS-LIVE-AUDIT.md). The v0.1.4 seed remains unchanged.
+A 3.5-day signal can leave a convincing peak at seven days. The strict comparison rejects that alias. The harmonic comparison allows it. Changing which answer counts as correct changes the verdict even when the circuit stays identical.
+
+Run the following from the repository root with [BRIK64 CLI v0.1.8](https://github.com/brik64/brik64/releases/tag/v0.1.8) or a compatible later version. Choose a new directory for each run.
+
+```sh
+brik64 extract . --out ../period-review
+brik64 extract . --validate --out ../period-check
+```
+
+The first command reads the Python source locally. The second sends closed PCDs and expected integers for hosted validation. The intentional disagreement gives four PASS results, one REJECT and exit code 1. Inspect the case identities before interpreting the exit code. The [release ledger](docs/RELEASE-COMPARISON.md) records the exact boundary of this experiment.
+
+## Audit with BRIK64 CLI
+
+`Audit my project with brik64.tech` starts the [public validate-first workflow](https://brik64.tech/agents/audit.md) with the [signed CLI](https://github.com/brik64/brik64/releases/tag/v0.1.8). For real observations and separate results for the Python and PCD tracks, start with [the pinned TESS inputs and scope](docs/TESS-LIVE-AUDIT.md). The v0.1.4 seed remains unchanged.
 
 ## What This Aims to Contribute to Science
 
